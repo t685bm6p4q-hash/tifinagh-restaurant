@@ -114,8 +114,8 @@ export const zgh: Dictionary = {
     tonightMenu: 'ⵜⴰⵎⵓⵔⵜ ⵏ ⵓⵙⵙⴰⵙ ⵜⵓⵙⵙⵓⵎⵔⵜ',
     mealTimesTitle: 'ⵜⴰⵎⴷⵉⵏⵜ ⴷ ⵜⴰⵎⴷⵉⵏⵜ',
     mealTimesLunch:
-      '☀️ Midi — Entrée + Plat ou Plat + Dessert à 16,5 € · Entrée + Plat + Dessert à 18,5 €',
-    mealTimesEvening: '🌙 Soir — formule complète (Entrée + Plat + Dessert) à 25 €',
+      '☀️ Midi — Entrée + Plat ou Plat + Dessert à 17 € · Entrée + Plat + Dessert à 19 €',
+    mealTimesEvening: '🌙 Soir — formule complète (Entrée + Plat + Dessert) à 26 €',
     mealTimesCta: 'ⵙⴽⵏ ⵜⴰⵎⵓⵔⵜ ⵏ ⵓⵙⵙⴰⵙ',
     quotes: {
       bertrand:
@@ -154,11 +154,11 @@ export const zgh: Dictionary = {
     pricingEveningLabel: '🌙 Soir',
     pricingHomemadeNote: '100 % maison',
     lunchFormulaTwoCourse: 'Entrée + Plat ou Plat + Dessert',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: 'Entrée + Plat + Dessert',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'Formule complète — Entrée + Plat + Dessert',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote: 'ⵉⵎⴷⴷⴰⵏ ⵉⵎⵙⵙⴰⵏ — ⵙⵙⵖⵔ ⴰⵙⴳⴳⵯⴰⵙ.',
     bookNow: 'ⴰⵙⴳⴳⵯⴰⵙ',
     hoursTitle: 'ⵉⵙⵔⴰⴳⵏ ⵏ ⵓⵙⵙⵓⵎⵔ',

@@ -114,8 +114,8 @@ export const sv: Dictionary = {
     tonightMenu: 'Aktuell dagens meny',
     mealTimesTitle: 'Lunch & middag',
     mealTimesLunch:
-      '☀️ Lunch — Förrätt + Huvudrätt eller Huvudrätt + Dessert för 16,5 € · Förrätt + Huvudrätt + Dessert för 18,5 €',
-    mealTimesEvening: '🌙 Middag — komplett meny (förrätt + huvudrätt + dessert) 25 €',
+      '☀️ Lunch — Förrätt + Huvudrätt eller Huvudrätt + Dessert för 17 € · Förrätt + Huvudrätt + Dessert för 19 €',
+    mealTimesEvening: '🌙 Middag — komplett meny (förrätt + huvudrätt + dessert) 26 €',
     mealTimesCta: 'Se dagens meny',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const sv: Dictionary = {
       vale:
         'Vi har just lämnat restaurangen: allt var utmärkt, servicen snabb och vänlig, atmosfären mycket trevlig.',
       celine:
-        'Platsen får en att glömma att man är i Paris — så tyst, inget trafikbuller. Varmt leende service och meny förrätt + huvudrätt eller huvudrätt + dessert för 16,5 €, eller förrätt + huvudrätt + dessert för 18,5 €. Mycket gott, med en touch av originalitet på varje tallrik. En adress att spara.',
+        'Platsen får en att glömma att man är i Paris — så tyst, inget trafikbuller. Varmt leende service och meny förrätt + huvudrätt eller huvudrätt + dessert för 17 €, eller förrätt + huvudrätt + dessert för 19 €. Mycket gott, med en touch av originalitet på varje tallrik. En adress att spara.',
     },
   },
   carte: {
@@ -155,11 +155,11 @@ export const sv: Dictionary = {
     pricingEveningLabel: '🌙 Middag',
     pricingHomemadeNote: '100 % hemlagat',
     lunchFormulaTwoCourse: 'Förrätt + Huvudrätt eller Huvudrätt + Dessert',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: 'Förrätt + Huvudrätt + Dessert',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'Komplett meny — Förrätt + Huvudrätt + Dessert',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote: 'Antal platser är begränsat — vi rekommenderar bokning för att säkra ditt bord.',
     bookNow: 'Boka',
     hoursTitle: 'Öppettider',

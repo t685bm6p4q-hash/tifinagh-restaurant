@@ -114,8 +114,8 @@ export const ja: Dictionary = {
     tonightMenu: '本日の献立',
     mealTimesTitle: 'ランチ＆ディナー',
     mealTimesLunch:
-      '☀️ ランチ — 前菜＋メインまたはメイン＋デザート 16,5 € · 前菜＋メイン＋デザート 18,5 €',
-    mealTimesEvening: '🌙 ディナー — フルコース（前菜＋メイン＋デザート）25 €',
+      '☀️ ランチ — 前菜＋メインまたはメイン＋デザート 17 € · 前菜＋メイン＋デザート 19 €',
+    mealTimesEvening: '🌙 ディナー — フルコース（前菜＋メイン＋デザート）26 €',
     mealTimesCta: '本日のメニューを見る',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const ja: Dictionary = {
       vale:
         'レストランを出たばかりです：すべて素晴らしく、サービスは迅速で親切、雰囲気もとても良かったです。',
       celine:
-        'パリにいることを忘れさせる場所 — 静かで交通の音もない。温かい笑顔のサービスと、前菜＋メインまたはメイン＋デザート 16,5 €、前菜＋メイン＋デザート 18,5 € のメニュー。とても美味しく、各皿にひと捻りの工夫。保存しておきたいお店。',
+        'パリにいることを忘れさせる場所 — 静かで交通の音もない。温かい笑顔のサービスと、前菜＋メインまたはメイン＋デザート 17 €、前菜＋メイン＋デザート 19 € のメニュー。とても美味しく、各皿にひと捻りの工夫。保存しておきたいお店。',
     },
   },
   carte: {
@@ -155,11 +155,11 @@ export const ja: Dictionary = {
     pricingEveningLabel: '🌙 ディナー',
     pricingHomemadeNote: '100 % 手作り',
     lunchFormulaTwoCourse: '前菜＋メインまたはメイン＋デザート',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: '前菜＋メイン＋デザート',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'フルコース — 前菜＋メイン＋デザート',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote: '席数に限りがあります — ご予約をおすすめします。',
     bookNow: '予約する',
     hoursTitle: '営業時間',

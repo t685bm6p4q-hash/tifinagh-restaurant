@@ -114,8 +114,8 @@ export const ko: Dictionary = {
     tonightMenu: '오늘의 메뉴',
     mealTimesTitle: '런치 & 디너',
     mealTimesLunch:
-      '☀️ 런치 — 전채+메인 또는 메인+디저트 16,5 € · 전채+메인+디저트 18,5 €',
-    mealTimesEvening: '🌙 디너 — 풀 코스(전채+메인+디저트) 25 €',
+      '☀️ 런치 — 전채+메인 또는 메인+디저트 17 € · 전채+메인+디저트 19 €',
+    mealTimesEvening: '🌙 디너 — 풀 코스(전채+메인+디저트) 26 €',
     mealTimesCta: '오늘의 메뉴 보기',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const ko: Dictionary = {
       vale:
         '방금 레스토랑을 나왔습니다. 모든 것이 훌륭했고, 서비스는 빠르고 친절했으며, 분위기도 매우 즐거웠습니다.',
       celine:
-        '파리에 있는 것을 잊게 만드는 곳 — 조용하고 차 소음도 없습니다. 따뜻한 미소의 서비스, 전채+메인 또는 메인+디저트 16,5 €, 전채+메인+디저트 18,5 €. 매우 맛있고, 각 플레이트에 독창성이 더해져 있습니다. 꼭 저장할 주소.',
+        '파리에 있는 것을 잊게 만드는 곳 — 조용하고 차 소음도 없습니다. 따뜻한 미소의 서비스, 전채+메인 또는 메인+디저트 17 €, 전채+메인+디저트 19 €. 매우 맛있고, 각 플레이트에 독창성이 더해져 있습니다. 꼭 저장할 주소.',
     },
   },
   carte: {
@@ -155,11 +155,11 @@ export const ko: Dictionary = {
     pricingEveningLabel: '🌙 디너',
     pricingHomemadeNote: '100 % 수제',
     lunchFormulaTwoCourse: '전채 + 메인 또는 메인 + 디저트',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: '전채 + 메인 + 디저트',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: '풀 코스 — 전채 + 메인 + 디저트',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote: '좌석이 제한되어 있습니다 — 테이블 확보를 위해 예약을 권장합니다.',
     bookNow: '예약',
     hoursTitle: '운영 시간',

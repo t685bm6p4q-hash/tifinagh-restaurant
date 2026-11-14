@@ -114,8 +114,8 @@ export const de: Dictionary = {
     tonightMenu: 'Aktuelles Tagesmenü',
     mealTimesTitle: 'Mittag & Abend',
     mealTimesLunch:
-      '☀️ Mittag — Vorspeise + Hauptgang oder Hauptgang + Dessert für 16,5 € · Vorspeise + Hauptgang + Dessert für 18,5 €',
-    mealTimesEvening: '🌙 Abend — Komplettes Menü (Vorspeise + Hauptgang + Dessert) 25 €',
+      '☀️ Mittag — Vorspeise + Hauptgang oder Hauptgang + Dessert für 17 € · Vorspeise + Hauptgang + Dessert für 19 €',
+    mealTimesEvening: '🌙 Abend — Komplettes Menü (Vorspeise + Hauptgang + Dessert) 26 €',
     mealTimesCta: 'Tagesmenü ansehen',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const de: Dictionary = {
       vale:
         'Wir haben das Restaurant gerade verlassen: Alles war sehr gut, der Service schnell und freundlich, die Atmosphäre sehr angenehm.',
       celine:
-        'Die Lage lässt einen vergessen, dass man in Paris ist, so ruhig ist es: kein Autolärm. Ein sehr angenehmer Service voller Lächeln und ein Menü Vorspeise + Hauptgang oder Hauptgang + Dessert für 16,5 € bzw. Vorspeise + Hauptgang + Dessert für 18,5 €. Sehr lecker, mit einer originellen Note auf jedem Teller. Eine Adresse zum Merken.',
+        'Die Lage lässt einen vergessen, dass man in Paris ist, so ruhig ist es: kein Autolärm. Ein sehr angenehmer Service voller Lächeln und ein Menü Vorspeise + Hauptgang oder Hauptgang + Dessert für 17 € bzw. Vorspeise + Hauptgang + Dessert für 19 €. Sehr lecker, mit einer originellen Note auf jedem Teller. Eine Adresse zum Merken.',
     },
   },
   carte: {
@@ -155,11 +155,11 @@ export const de: Dictionary = {
     pricingEveningLabel: '🌙 Abend',
     pricingHomemadeNote: '100 % hausgemacht',
     lunchFormulaTwoCourse: 'Vorspeise + Hauptgang oder Hauptgang + Dessert',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: 'Vorspeise + Hauptgang + Dessert',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'Komplettes Menü — Vorspeise + Hauptgang + Dessert',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote:
       'Die Plätze sind begrenzt — wir empfehlen eine Reservierung, um Ihren Tisch zu sichern.',
     bookNow: 'Reservieren',

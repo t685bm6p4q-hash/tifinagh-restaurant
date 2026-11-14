@@ -114,8 +114,8 @@ export const it: Dictionary = {
     tonightMenu: 'Menu del giorno aggiornato',
     mealTimesTitle: 'Pranzo e cena',
     mealTimesLunch:
-      '☀️ Pranzo — Antipasto + Piatto o Piatto + Dessert a 16,5 € · Antipasto + Piatto + Dessert a 18,5 €',
-    mealTimesEvening: '🌙 Cena — menu completo (antipasto + piatto + dessert) 25 €',
+      '☀️ Pranzo — Antipasto + Piatto o Piatto + Dessert a 17 € · Antipasto + Piatto + Dessert a 19 €',
+    mealTimesEvening: '🌙 Cena — menu completo (antipasto + piatto + dessert) 26 €',
     mealTimesCta: 'Vedi il menu del giorno',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const it: Dictionary = {
       vale:
         'Siamo appena usciti dal ristorante: tutto era ottimo, il servizio rapido e gentile, l’atmosfera davvero piacevole.',
       celine:
-        'La posizione fa dimenticare di essere a Parigi, talmente è calma: zero rumore di auto. Un servizio sorridente e un menu antipasto + piatto o piatto + dessert a 16,5 €, o antipasto + piatto + dessert a 18,5 €. È buonissimo, con un tocco di originalità in ogni piatto. Un indirizzo da tenere.',
+        'La posizione fa dimenticare di essere a Parigi, talmente è calma: zero rumore di auto. Un servizio sorridente e un menu antipasto + piatto o piatto + dessert a 17 €, o antipasto + piatto + dessert a 19 €. È buonissimo, con un tocco di originalità in ogni piatto. Un indirizzo da tenere.',
     },
   },
   carte: {
@@ -154,11 +154,11 @@ export const it: Dictionary = {
     pricingEveningLabel: '🌙 Cena',
     pricingHomemadeNote: '100 % fatto in casa',
     lunchFormulaTwoCourse: 'Antipasto + Piatto o Piatto + Dessert',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: 'Antipasto + Piatto + Dessert',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'Menu completo — Antipasto + Piatto + Dessert',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote:
       'I posti sono limitati — consigliamo di prenotare per garantire il vostro tavolo.',
     bookNow: 'Prenota',

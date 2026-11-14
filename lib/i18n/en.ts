@@ -113,8 +113,8 @@ export const en: Dictionary = {
     tonightMenu: "Today's menu, up to date",
     mealTimesTitle: 'Lunch & Dinner',
     mealTimesLunch:
-      '☀️ Lunch — Starter + Main or Main + Dessert at €16.5 · Starter + Main + Dessert at €18.5',
-    mealTimesEvening: '🌙 Dinner — full set menu (starter + main + dessert) for €25',
+      '☀️ Lunch — Starter + Main or Main + Dessert at €17 · Starter + Main + Dessert at €19',
+    mealTimesEvening: '🌙 Dinner — full set menu (starter + main + dessert) for €26',
     mealTimesCta: "See today's menu",
     quotes: {
       bertrand:
@@ -122,7 +122,7 @@ export const en: Dictionary = {
       vale:
         'We have just left the restaurant: everything was excellent, the service was quick and kind, the atmosphere truly pleasant.',
       celine:
-        'The setting makes you forget you are in Paris — so quiet, not a sound of traffic. Warm, smiling service and a starter + main or main + dessert for €16.5, or starter + main + dessert for €18.5. Delicious, with a touch of originality on every plate. An address to keep.',
+        'The setting makes you forget you are in Paris — so quiet, not a sound of traffic. Warm, smiling service and a starter + main or main + dessert for €17, or starter + main + dessert for €19. Delicious, with a touch of originality on every plate. An address to keep.',
     },
   },
   carte: {
@@ -154,11 +154,11 @@ export const en: Dictionary = {
     pricingEveningLabel: '🌙 Dinner',
     pricingHomemadeNote: '100 % homemade',
     lunchFormulaTwoCourse: 'Starter + Main or Main + Dessert',
-    lunchFormulaTwoCoursePrice: '€16.5',
+    lunchFormulaTwoCoursePrice: '€17',
     lunchFormulaThreeCourse: 'Starter + Main + Dessert',
-    lunchFormulaThreeCoursePrice: '€18.5',
+    lunchFormulaThreeCoursePrice: '€19',
     eveningFormulaDetail: 'Full set menu — Starter + Main + Dessert',
-    eveningFormulaPrice: '€25',
+    eveningFormulaPrice: '€26',
     limitedNote: 'Seating is limited — we recommend booking to secure your table.',
     bookNow: 'Book',
     hoursTitle: 'Opening hours',

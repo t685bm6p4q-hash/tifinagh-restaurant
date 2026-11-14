@@ -114,8 +114,8 @@ export const ar: Dictionary = {
     tonightMenu: 'قائمة اليوم المحدّثة',
     mealTimesTitle: 'غداء وعشاء',
     mealTimesLunch:
-      '☀️ الغداء — مقبلات + طبق رئيسي أو طبق رئيسي + حلوى بـ 16,5 € · مقبلات + طبق رئيسي + حلوى بـ 18,5 €',
-    mealTimesEvening: '🌙 العشاء — قائمة كاملة (مقبلات + طبق رئيسي + حلوى) 25 €',
+      '☀️ الغداء — مقبلات + طبق رئيسي أو طبق رئيسي + حلوى بـ 17 € · مقبلات + طبق رئيسي + حلوى بـ 19 €',
+    mealTimesEvening: '🌙 العشاء — قائمة كاملة (مقبلات + طبق رئيسي + حلوى) 26 €',
     mealTimesCta: 'عرض قائمة اليوم',
     quotes: {
       bertrand:
@@ -123,7 +123,7 @@ export const ar: Dictionary = {
       vale:
         'غادرنا للتو المطعم: كل شيء كان ممتازًا، الخدمة سريعة ولطيفة، والأجواء ممتعة للغاية.',
       celine:
-        'المكان يجعلك تنسى أنك في باريس — هدوء تام، بلا ضجيج مرور. خدمة دافئة مبتسمة وقائمة مقبلات + طبق رئيسي أو طبق رئيسي + حلوى بـ 16,5 €، أو مقبلات + طبق رئيسي + حلوى بـ 18,5 €. لذيذ جدًا، مع لمسة أصالة في كل طبق. عنوان يستحق الحفظ.',
+        'المكان يجعلك تنسى أنك في باريس — هدوء تام، بلا ضجيج مرور. خدمة دافئة مبتسمة وقائمة مقبلات + طبق رئيسي أو طبق رئيسي + حلوى بـ 17 €، أو مقبلات + طبق رئيسي + حلوى بـ 19 €. لذيذ جدًا، مع لمسة أصالة في كل طبق. عنوان يستحق الحفظ.',
     },
   },
   carte: {
@@ -155,11 +155,11 @@ export const ar: Dictionary = {
     pricingEveningLabel: '🌙 عشاء',
     pricingHomemadeNote: '100 % محضّر في مطبخنا',
     lunchFormulaTwoCourse: 'مقبلات + طبق رئيسي أو طبق رئيسي + حلوى',
-    lunchFormulaTwoCoursePrice: '16,5 €',
+    lunchFormulaTwoCoursePrice: '17 €',
     lunchFormulaThreeCourse: 'مقبلات + طبق رئيسي + حلوى',
-    lunchFormulaThreeCoursePrice: '18,5 €',
+    lunchFormulaThreeCoursePrice: '19 €',
     eveningFormulaDetail: 'قائمة كاملة — مقبلات + طبق رئيسي + حلوى',
-    eveningFormulaPrice: '25 €',
+    eveningFormulaPrice: '26 €',
     limitedNote: 'عدد المقاعد محدود — ننصح بالحجز لتأمين مائدتكم.',
     bookNow: 'احجز',
     hoursTitle: 'أوقات العمل',
