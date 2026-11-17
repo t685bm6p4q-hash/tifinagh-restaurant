@@ -187,7 +187,7 @@ export const it: Dictionary = {
   reservationPage: {
     introEyebrow: 'Il vostro tavolo',
     introTitle: 'Prenotare',
-    introText: 'Scegliete come prenotare: online, telefono o WhatsApp.',
+    introText: 'Prenotate online per conferma immediata o chiamateci per il giorno stesso.',
     channelsTitle: 'I più rapidi',
     whatsappHint: 'O indicate la richiesta sotto (WhatsApp)',
     nameLabel: 'Nome',

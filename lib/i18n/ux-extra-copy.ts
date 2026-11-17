@@ -13,7 +13,7 @@ export type UxExtraCopy = {
 
 const fr: UxExtraCopy = {
   bookingGuide:
-    'En ligne : confirmation immédiate · WhatsApp : question ou demande précise · Téléphone : idéal pour le jour même.',
+    'En ligne : confirmation immédiate · Téléphone : idéal pour le jour même.',
   mapLoadInteractive: 'Afficher la carte interactive Google Maps',
   mapPreviewAlt: 'Plan du quartier Montmartre autour du restaurant Tifinagh',
   footerExploreTitle: 'Découvrir',
@@ -31,7 +31,7 @@ const fr: UxExtraCopy = {
 
 const en: UxExtraCopy = {
   bookingGuide:
-    'Online: instant booking · WhatsApp: quick message or special request · Phone: best for same-day tables.',
+    'Online: instant booking · Phone: best for same-day tables.',
   mapLoadInteractive: 'Show interactive Google Map',
   mapPreviewAlt: 'Map of Montmartre around Tifinagh restaurant',
   footerExploreTitle: 'Explore',
@@ -49,7 +49,7 @@ const en: UxExtraCopy = {
 
 const es: UxExtraCopy = {
   bookingGuide:
-    'En línea: reserva confirmada · WhatsApp: mensaje o petición · Teléfono: ideal para el mismo día.',
+    'En línea: reserva confirmada · Teléfono: ideal para el mismo día.',
   mapLoadInteractive: 'Mostrar el mapa interactivo de Google Maps',
   mapPreviewAlt: 'Mapa del barrio de Montmartre alrededor del restaurante Tifinagh',
   footerExploreTitle: 'Descubrir',
@@ -67,7 +67,7 @@ const es: UxExtraCopy = {
 
 const it: UxExtraCopy = {
   bookingGuide:
-    'Online: prenotazione confermata · WhatsApp: messaggio o richiesta · Telefono: ideale per oggi.',
+    'Online: prenotazione confermata · Telefono: ideale per oggi.',
   mapLoadInteractive: 'Mostra la mappa interattiva Google Maps',
   mapPreviewAlt: 'Mappa del quartiere Montmartre intorno al ristorante Tifinagh',
   footerExploreTitle: 'Scopri',
@@ -84,7 +84,7 @@ const it: UxExtraCopy = {
 }
 
 const zh: UxExtraCopy = {
-  bookingGuide: '在线：即时预订 · WhatsApp：留言或特殊需求 · 电话：适合当天订位。',
+  bookingGuide: '在线：即时预订 · 电话：适合当天订位。',
   mapLoadInteractive: '显示 Google 交互式地图',
   mapPreviewAlt: 'Tifinagh 餐厅周边蒙马特街区地图',
   footerExploreTitle: '浏览',
@@ -102,7 +102,7 @@ const zh: UxExtraCopy = {
 
 const de: UxExtraCopy = {
   bookingGuide:
-    'Online: Reservierung bestätigt · WhatsApp: Nachricht · Telefon: ideal für heute.',
+    'Online: Reservierung bestätigt · Telefon: ideal für heute.',
   mapLoadInteractive: 'Interaktive Google Maps-Karte anzeigen',
   mapPreviewAlt: 'Karte der Montmartre-Umgebung um Restaurant Tifinagh',
   footerExploreTitle: 'Entdecken',
@@ -120,7 +120,7 @@ const de: UxExtraCopy = {
 
 const pt: UxExtraCopy = {
   bookingGuide:
-    'Online: reserva confirmada · WhatsApp: mensagem · Telefone: ideal para hoje.',
+    'Online: reserva confirmada · Telefone: ideal para hoje.',
   mapLoadInteractive: 'Mostrar o mapa interativo Google Maps',
   mapPreviewAlt: 'Mapa do bairro de Montmartre em torno do restaurante Tifinagh',
   footerExploreTitle: 'Explorar',
@@ -138,7 +138,7 @@ const pt: UxExtraCopy = {
 
 const ru: UxExtraCopy = {
   bookingGuide:
-    'Онлайн: подтверждённая бронь · WhatsApp: сообщение · Телефон: для брони в тот же день.',
+    'Онлайн: подтверждённая бронь · Телефон: для брони в тот же день.',
   mapLoadInteractive: 'Показать интерактивную карту Google Maps',
   mapPreviewAlt: 'Карта квартала Монмартр вокруг ресторана Tifinagh',
   footerExploreTitle: 'Разделы',
@@ -156,7 +156,7 @@ const ru: UxExtraCopy = {
 
 const sv: UxExtraCopy = {
   bookingGuide:
-    'Online: bekräftad bokning · WhatsApp: meddelande · Telefon: bäst samma dag.',
+    'Online: bekräftad bokning · Telefon: bäst samma dag.',
   mapLoadInteractive: 'Visa interaktiv Google Maps-karta',
   mapPreviewAlt: 'Karta över Montmartre runt restaurangen Tifinagh',
   footerExploreTitle: 'Utforska',
@@ -174,7 +174,7 @@ const sv: UxExtraCopy = {
 
 const ja: UxExtraCopy = {
   bookingGuide:
-    'オンライン：即時予約 · WhatsApp：メッセージやご要望 · 電話：当日の予約に最適。',
+    'オンライン：即時予約 · 電話：当日の予約に最適。',
   mapLoadInteractive: 'Google インタラクティブマップを表示',
   mapPreviewAlt: 'Tifinagh 周辺のモンマルトル街区の地図',
   footerExploreTitle: '探す',
@@ -192,7 +192,7 @@ const ja: UxExtraCopy = {
 
 const ko: UxExtraCopy = {
   bookingGuide:
-    '온라인: 즉시 예약 · WhatsApp: 메시지·요청 · 전화: 당일 예약에 적합.',
+    '온라인: 즉시 예약 · 전화: 당일 예약에 적합.',
   mapLoadInteractive: 'Google 인터랙티브 지도 표시',
   mapPreviewAlt: 'Tifinagh 주변 몽마르트르 지도',
   footerExploreTitle: '둘러보기',
@@ -210,7 +210,7 @@ const ko: UxExtraCopy = {
 
 const ar: UxExtraCopy = {
   bookingGuide:
-    'عبر الإنترنت: حجز فوري · واتساب: رسالة أو طلب خاص · الهاتف: مثالي لحجز نفس اليوم.',
+    'عبر الإنترنت: حجز فوري · الهاتف: مثالي لحجز نفس اليوم.',
   mapLoadInteractive: 'عرض خريطة Google التفاعلية',
   mapPreviewAlt: 'خريطة حي مونمارتر حول مطعم Tifinagh',
   footerExploreTitle: 'استكشف',
@@ -228,7 +228,7 @@ const ar: UxExtraCopy = {
 
 const zgh: UxExtraCopy = {
   bookingGuide:
-    'ⵉⵏⵙⵉⵎⵎⵓⵙ · WhatsApp · ⵜⵉⵍⵉⴼⵓⵏ — ⴰⵙⵙⵓⵎⵔ ⵙ ⵉⵏⵙⵉⵎⵎⵓⵙ, ⵉⵣⵏ ⴳ WhatsApp.',
+    'ⵉⵏⵙⵉⵎⵎⵓⵙ · ⵜⵉⵍⵉⴼⵓⵏ — ⴰⵙⵙⵓⵎⵔ ⵙ ⵉⵏⵙⵉⵎⵎⵓⵙ ⵏⵖ ⵜⵉⵍⵉⴼⵓⵏ.',
   mapLoadInteractive: 'Afficher la carte interactive Google Maps',
   mapPreviewAlt: 'Plan du quartier Montmartre autour du restaurant Tifinagh',
   footerExploreTitle: 'ⵙⴽⵏ',

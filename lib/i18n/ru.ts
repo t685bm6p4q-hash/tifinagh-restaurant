@@ -187,7 +187,7 @@ export const ru: Dictionary = {
   reservationPage: {
     introEyebrow: 'Ваш стол',
     introTitle: 'Забронировать стол',
-    introText: 'Выберите способ: онлайн, телефон или WhatsApp.',
+    introText: 'Забронируйте онлайн для мгновенного подтверждения или позвоните нам в тот же день.',
     channelsTitle: 'Самые быстрые варианты',
     whatsappHint: 'Или укажите детали ниже (WhatsApp)',
     nameLabel: 'Имя',

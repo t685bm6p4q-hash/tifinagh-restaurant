@@ -39,12 +39,11 @@ export function buildAiCatalog(): AiCatalogManifest {
         identifier: 'urn:air:www.tifinagh.fr:server:webmcp',
         displayName: 'Réservation WebMCP',
         description:
-          'Outils navigateur prepare_whatsapp_reservation et book_table_online (uReserve et WhatsApp). Pages HTML, menus PDF et index complet : voir /llms.txt.',
+          'Outil navigateur book_table_online (uReserve). Pages HTML, menus PDF et index complet : voir /llms.txt.',
         type: 'application/mcp-server-card+json',
         url: mcpServerCard,
         tags: [
           'reservation',
-          'whatsapp',
           'booking',
           'ureserve',
           'pigalle',

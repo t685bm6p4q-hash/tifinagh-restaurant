@@ -187,7 +187,7 @@ export const ja: Dictionary = {
   reservationPage: {
     introEyebrow: 'お席',
     introTitle: 'テーブル予約',
-    introText: 'オンライン予約、電話、WhatsApp からお選びください。',
+    introText: 'オンラインで即時確認の予約、またはお電話で当日のご予約をお願いします。',
     channelsTitle: 'いちばん早い方法',
     whatsappHint: 'または下記に詳細を入力（WhatsApp）',
     nameLabel: 'お名前',

@@ -186,7 +186,7 @@ export const zgh: Dictionary = {
   reservationPage: {
     introEyebrow: 'ⵜⴰⵎⴰⴹⵓⵏⵜ ⵏⵏⵖ',
     introTitle: 'ⴰⵙⴳⴳⵯⴰⵙ ⵜⴰⵎⴰⴹⵓⵏⵜ',
-    introText: 'ⴼⵔⵏ: ⴰⵙⴳⴳⵯⴰⵙ ⵙ ⵉⵏⵙⵉⵎⵎⵓⵙ, ⵜⵉⵍⵉⴼⵓⵏ ⵏⵖ WhatsApp.',
+    introText: 'ⴰⵙⴳⴳⵯⴰⵙ ⵙ ⵉⵏⵙⵉⵎⵎⵓⵙ, ⵏⵖ ⵜⵉⵍⵉⴼⵓⵏ.',
     channelsTitle: 'ⵉⵎⵙⵙⵉⵏ ⵉⵎⵙⵙⵉⵏ',
     whatsappHint: 'ⵏⵖ ⵙⵙⵏⵜ ⵉⵙⵏⵏⵉⵏ ⵉⴷⴷⴰ (WhatsApp)',
     nameLabel: 'ⵉⵙⵎ',

@@ -187,7 +187,7 @@ export const ko: Dictionary = {
   reservationPage: {
     introEyebrow: '당신의 테이블',
     introTitle: '테이블 예약',
-    introText: '선택: 온라인 예약, 전화 또는 WhatsApp.',
+    introText: '온라인으로 즉시 확정되거나, 당일 예약은 전화로 문의해 주세요.',
     channelsTitle: '가장 빠른 방법',
     whatsappHint: '또는 아래에 정보를 입력하세요 (WhatsApp)',
     nameLabel: '이름',

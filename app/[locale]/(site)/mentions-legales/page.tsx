@@ -50,19 +50,9 @@ export default function MentionsLegales() {
             <p>
               Le traitement repose sur l&apos;exécution de mesures précontractuelles à votre
               demande (art. 6.1.b du RGPD) et, le cas échéant, sur notre intérêt légitime à répondre
-              à vos messages. Les données échangées via WhatsApp sont conservées dans l&apos;historique
-              de la conversation côté restaurant le temps nécessaire au suivi de la réservation,
-              puis archivées ou supprimées selon les pratiques internes (en principe sous 12 mois
-              hors obligation légale contraire).
-            </p>
-
-            <h2>WhatsApp (Meta)</h2>
-            <p>
-              Les demandes de réservation sont transmises via WhatsApp (service de Meta Platforms
-              Ireland Ltd. / Meta Platforms, Inc.). En envoyant le formulaire, vous acceptez que
-              les informations renseignées soient communiquées à WhatsApp afin que notre équipe
-              puisse vous répondre. Meta peut traiter ces données hors de l&apos;Union européenne
-              selon ses propres conditions et politiques de confidentialité.
+              à vos messages. Les données liées à la réservation ou au contact sont conservées le
+              temps nécessaire au suivi, puis archivées ou supprimées selon les pratiques internes
+              (en principe sous 12 mois hors obligation légale contraire).
             </p>
 
             <h2>Cookies et mesure d&apos;audience</h2>

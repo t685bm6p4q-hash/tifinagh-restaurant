@@ -178,7 +178,7 @@ export const zh: Dictionary = {
   reservationPage: {
     introEyebrow: '您的餐桌',
     introTitle: '预订',
-    introText: '选择预订方式：在线、电话或 WhatsApp。',
+    introText: '在线预订即时确认，或致电预订当日座位。',
     channelsTitle: '最快方式',
     whatsappHint: '或在下方填写详情（WhatsApp）',
     nameLabel: '姓名',

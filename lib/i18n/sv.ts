@@ -187,7 +187,7 @@ export const sv: Dictionary = {
   reservationPage: {
     introEyebrow: 'Ditt bord',
     introTitle: 'Boka bord',
-    introText: 'Välj: onlinebokning, telefon eller WhatsApp.',
+    introText: 'Boka online för direkt bekräftelse eller ring oss för samma dag.',
     channelsTitle: 'Snabbaste alternativen',
     whatsappHint: 'Eller ange detaljer nedan (WhatsApp)',
     nameLabel: 'Namn',

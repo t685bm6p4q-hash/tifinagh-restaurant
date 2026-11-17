@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import Image from 'next/image'
 import { Header, Footer, PageIntro, MainContent } from '@/components/site-shell'
 import { BookingChannels } from '@/components/booking-channels'
-import { phoneDisplay, phoneTel, whatsappLink } from '@/lib/restaurant-data'
+import { phoneDisplay, phoneTel } from '@/lib/restaurant-data'
 import { PageBannerImage } from '@/components/page-banner-image'
 import { cloudinaryImage } from '@/lib/cloudinary'
 import { initPageI18n } from '@/lib/i18n'
@@ -107,13 +106,6 @@ export default async function Privatisation({ params }: LocalePageParams) {
                 <a className="contact-phone-link" href={phoneTel}>
                   {phoneDisplay}
                 </a>
-                {' · '}
-                <Link
-                  href={whatsappLink(p.whatsappQuoteMessage)}
-                  style={{ color: 'var(--gold)' }}
-                >
-                  WhatsApp
-                </Link>
               </p>
             </div>
 

@@ -187,7 +187,7 @@ export const ar: Dictionary = {
   reservationPage: {
     introEyebrow: 'مائدتكم',
     introTitle: 'احجز مائدة',
-    introText: 'اختر: حجز إلكتروني، هاتف أو WhatsApp.',
+    introText: 'احجز عبر الإنترنت لتأكيد فوري، أو اتصل بنا لحجز في نفس اليوم.',
     channelsTitle: 'أسرع الخيارات',
     whatsappHint: 'أو أدخل التفاصيل أدناه (WhatsApp)',
     nameLabel: 'الاسم',

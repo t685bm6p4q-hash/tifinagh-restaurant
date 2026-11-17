@@ -191,7 +191,7 @@ export const fr: Dictionary = {
     introEyebrow: 'Votre table',
     introTitle: 'Réserver',
     introText:
-      'Téléphone ou réservation en ligne en un clic. Pour WhatsApp, utilisez le bouton vert puis complétez le formulaire.',
+      'Réservez en ligne pour une confirmation immédiate, ou appelez-nous pour une table le jour même.',
     channelsTitle: 'Les plus rapides',
     whatsappHint: 'Votre demande de réservation via WhatsApp',
     nameLabel: 'Nom',

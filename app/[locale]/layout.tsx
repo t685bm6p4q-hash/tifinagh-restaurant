@@ -5,7 +5,6 @@ import { WebMcpTools } from '@/components/web-mcp-tools'
 import { getA11yCopy } from '@/lib/i18n/a11y-copy'
 import { bindPageLocale } from '@/lib/i18n/bind-page-locale'
 import { buildSiteMetadata, localeDirection, localeMeta } from '@/lib/i18n'
-import { getDictionary } from '@/lib/i18n/get-locale'
 import { isLocale, locales, type Locale } from '@/lib/i18n/config'
 import { SiteLocaleProvider } from '@/lib/i18n/site-locale'
 import { siteUrl } from '@/lib/seo'
@@ -34,7 +33,6 @@ export default async function LocaleRootLayout({ children, params }: LayoutProps
   if (!isLocale(raw)) notFound()
 
   const locale = raw as Locale
-  const dictionary = getDictionary(locale)
   const a11y = getA11yCopy(locale)
   const aiCatalogUrl = new URL('/.well-known/ai-catalog.json', siteUrl).href
   const ardCatalogUrl = new URL('/.well-known/ard.json', siteUrl).href
@@ -51,7 +49,7 @@ export default async function LocaleRootLayout({ children, params }: LayoutProps
             {a11y.skipToContent}
           </a>
           <RestaurantSchema />
-          <WebMcpTools locale={locale} whatsappCopy={dictionary.reservationPage} />
+          <WebMcpTools locale={locale} />
           {children}
         </SiteLocaleProvider>
       </body>

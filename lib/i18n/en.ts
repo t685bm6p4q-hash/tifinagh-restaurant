@@ -186,7 +186,7 @@ export const en: Dictionary = {
   reservationPage: {
     introEyebrow: 'Your table',
     introTitle: 'Book a table',
-    introText: 'Choose how to book: online, phone, or WhatsApp.',
+    introText: 'Book online for instant confirmation, or call us for same-day tables.',
     channelsTitle: 'Fastest options',
     whatsappHint: 'Or add details below (WhatsApp)',
     nameLabel: 'Name',
