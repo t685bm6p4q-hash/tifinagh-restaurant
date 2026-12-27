@@ -3,7 +3,7 @@ import { Header, Footer, MainContent } from '@/components/site-shell'
 import { HomeMealTimesHighlight } from '@/components/home-meal-times-highlight'
 import { HomeMenuChoices } from '@/components/home-menu-choices'
 import { isNewYearMenuActive } from '@/lib/seasonal-events'
-import { HomeNewYearHero, HomeNewYearMenu, HomeBourguignon } from '@/components/home-seasonal-specials'
+import { HomeNewYearHero, HomeNewYearMenu, HomeNewYearFlute, HomeBourguignon } from '@/components/home-seasonal-specials'
 import { TonightStrip } from '@/components/tonight-strip'
 import { BookingChannels } from '@/components/booking-channels'
 import { SectionHeading } from '@/src/components/molecules/section-heading'
@@ -95,6 +95,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             </p>
             <HomeMealTimesHighlight copy={dictionary.home} locale={locale} />
             <div className="actions">
+              <HomeNewYearFlute />
               <LocalizedLink className="button button-primary hero-reserve-cta" href="/reservation" locale={locale} prefetch={false}>
                 <CalendarDaysIcon size={16} />
                 {dictionary.home.bookTable}
@@ -202,8 +203,8 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
           <HomeMenuChoices copy={dictionary.home} locale={locale} variant="section" />
         </section>
 
-        <figure className="home-photo-band">
-          <img src="/images/tifinagh-bandeau-panna.webp" width={1000} height={220}
+        <figure className="home-photo-band home-photo-band--dessert">
+          <img src="/images/tifinagh-bandeau-panna-centre.webp" width={1000} height={330}
             alt={locale === 'fr' ? 'Panna cotta aux fruits rouges au Tifinagh' : 'Tifinagh red berry panna cotta'} loading="lazy" decoding="async" />
         </figure>
 

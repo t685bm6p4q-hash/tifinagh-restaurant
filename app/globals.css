@@ -4569,6 +4569,16 @@ a.nav-cta:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.hero-new-year-poster-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.hero-new-year-poster-trigger:focus-visible { outline: 2px solid #fff3d3; outline-offset: 4px; }
+.seasonal-poster-dialog { border: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; background: #111210; color: #fff3d3; overflow: hidden; }
+.seasonal-poster-dialog::backdrop { background: #000c; }
+.seasonal-poster-dialog[open] { display: flex; flex-direction: column; }
+.seasonal-poster-dialog-tools { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px; flex: 0 0 auto; }
+.seasonal-poster-dialog-tools .button { min-height: 44px; color: #fff3d3; background: #24221b; border: 1px solid #d5b777; cursor: pointer; }
+.seasonal-poster-dialog-view { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; text-align: center; }
+.seasonal-poster-dialog-view img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; margin: 0 auto; }
+.seasonal-poster-dialog-view[data-zoomed='true'] img { width: min(1024px, 160vw); height: auto; max-width: none; margin-inline: auto; }
 .hero-new-year-text-card {
   display: grid; gap: 12px; padding: 30px 20px; text-align: center;
   background: rgba(17, 18, 16, .86); border: 1px solid #d5b777;
@@ -4832,13 +4842,15 @@ body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(4) { animati
 body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(5) { animation-delay: calc(1.24s + var(--flow-phase, 0s)); }
 body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(6) { animation-delay: calc(1.53s + var(--flow-phase, 0s)); }
 body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animation-delay: calc(1.82s + var(--flow-phase, 0s)); }
+/* Quelques bulles subsistent après la dispersion, sans seconde source animée. */
+.navbar-champagne-group i:nth-child(1), .navbar-champagne-group i:nth-child(5) { --bubble-rest-opacity: .48; }
 @keyframes champagne-single-flow {
   0% { transform: translate(0, 0) scale(.5); opacity: 0; }
   9% { opacity: .82; }
   45% { transform: translate(var(--sway), -150px) scale(.85); opacity: .72; }
   65% { transform: translate(calc(var(--drift) * .06), -242px) scale(.95); opacity: .9; }
   85% { transform: translate(calc(var(--drift) * .65), -270px) scale(1); opacity: .85; }
-  100% { transform: translate(var(--drift), -295px) scale(.8); opacity: 0; }
+  100% { transform: translate(var(--drift), -295px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
 }
 @media (max-width: 880px) {
   body:has(.hero-champagne-flute) .site-header:not(.site-header--scrolled) .navbar-champagne { bottom: -298px; }
@@ -4856,7 +4868,7 @@ body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animati
   45% { transform: translate(var(--sway), -180px) scale(.8); opacity: .68; }
   65% { transform: translate(calc(var(--drift) * .06), -298px) scale(.95); opacity: .9; }
   85% { transform: translate(calc(var(--drift) * .65), -323px) scale(1); opacity: .82; }
-  100% { transform: translate(var(--drift), -350px) scale(.8); opacity: 0; }
+  100% { transform: translate(var(--drift), -350px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
 }
 @media (prefers-reduced-motion: reduce) { body:has(.hero-champagne-flute) .navbar-champagne { display: none !important; } body:has(.hero-champagne-flute) .navbar-champagne-group i { animation: none; } }
 
@@ -4925,21 +4937,45 @@ body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animati
   }
 }
 
-/* Vraie flûte fixe, descendue au niveau de Midi & Soir. */
-.hero:has(.hero-champagne-flute) { --flute-center: 50%; --flute-top: 190px; --flute-width: clamp(120px, 11vw, 165px); }
+/* Le pied s'aligne juste au-dessus du CTA, indépendamment de la langue. */
+.hero:has(.hero-champagne-flute) { --flute-width: clamp(120px, 11vw, 165px); }
+.hero:has(.hero-champagne-flute) .hero-content { z-index: 2; }
+.hero:has(.hero-champagne-flute) .hero-content .actions { position: relative; }
 .hero-champagne-flute {
-  position: absolute; inset-inline-start: var(--flute-center); top: var(--flute-top);
-  display: block; width: var(--flute-width); height: auto; opacity: .72;
-  transform: translateX(-50%); pointer-events: none; z-index: 1;
+  position: absolute; inset-inline-start: 43vw; bottom: calc(100% + 10px);
+  display: block; width: var(--flute-width); height: auto; opacity: .78;
+  transform: translateX(-50%); pointer-events: none; z-index: -1;
   aspect-ratio: 272 / 676; object-fit: contain;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 98%, transparent 100%);
 }
 html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
-.hero:has(.hero-champagne-flute) .hero-content { z-index: 2; }
-@media (max-width: 880px) {
-  .hero:has(.hero-champagne-flute) { --flute-center: 50%; --flute-top: 245px; --flute-width: 138px; }
-  .hero-champagne-flute { opacity: .58; }
+.hero-champagne-flute-still { display: block; width: 100%; height: auto; }
+.hero .hero-flute-overlay {
+  position: absolute; display: block; inset: auto; left: 27.941176%; top: 8.136095%;
+  width: 44.117647%; height: 31.804734%; margin: 0; pointer-events: none;
 }
+.hero .hero-flute-overlay img { display: block; width: 100%; height: 100%; object-fit: fill; }
+@media (prefers-reduced-motion: reduce) { .hero .hero-flute-overlay { display: none; } }
+
+@media (max-width: 880px) {
+  .hero:has(.hero-champagne-flute) { --flute-width: 120px; }
+  .hero-champagne-flute { inset-inline-start: 50%; opacity: .68; }
+}
+
+/* Le réveillon : mouvement doux et synchrone, sans modifier la taille du verre. */
+@keyframes hero-festive-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:has(.hero-champagne-flute) .hero-reserve-cta,
+  .hero-champagne-flute { animation: hero-festive-float 3.2s ease-in-out infinite; }
+  .hero:has(.hero-champagne-flute) .hero-reserve-cta:is(:hover, :focus-visible),
+  .hero:has(.hero-reserve-cta:is(:hover, :focus-visible)) .hero-champagne-flute {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hero-champagne-flute { animation: none; } }
 
 /* Sur le pouce : centre le titre et la dernière rangée sur grand écran. */
 @media (min-width: 801px) {
@@ -4993,3 +5029,6 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 .home-photo-band { display: block; width: min(1120px, 86vw); margin: 0 auto; overflow: hidden; }
 .home-photo-band img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 220; object-fit: cover; }
 @media (max-width: 800px) { .home-photo-band { width: 86vw; } .home-photo-band img { aspect-ratio: 3.5; } }
+
+/* Le cadrage dessert conserve et centre la fraise réelle, sans changer la salle. */
+.home-photo-band--dessert img { object-position: center center; }
