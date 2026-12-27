@@ -6,49 +6,27 @@ type MenuLangSwitchProps = {
   variant: MenuDayVariant
   langToggleFr: string
   langToggleEn: string
-  /** Note de repli FR (EN demandé mais absent), lue avec le bouton. */
+  /** Note de repli FR (EN demandé mais absent). */
   describedBy?: string
   onToggle: () => void
 }
 
-/**
- * Le nom accessible est la langue cible, dans sa propre langue (« English » / « Français ») :
- * compréhensible quelle que soit la langue du site, sans état « activé » ambigu.
- */
-export function MenuLangSwitch({
-  variant,
-  langToggleFr,
-  langToggleEn,
-  describedBy,
-  onToggle,
-}: MenuLangSwitchProps) {
-  const target: MenuDayVariant = variant === 'fr' ? 'en' : 'fr'
+/** Deux boutons nommés dans leur langue, avec l'état de sélection explicite.
+ * Le changement conserve exactement le mécanisme du lecteur existant. */
+export function MenuLangSwitch({ variant, langToggleFr, langToggleEn, describedBy, onToggle }: MenuLangSwitchProps) {
   return (
     <div className="menu-lang-toggle">
-      <button
-        type="button"
-        className="menu-lang-switch"
-        lang={target}
-        aria-label={target === 'en' ? langToggleEn : langToggleFr}
-        aria-describedby={describedBy}
-        onClick={onToggle}
-      >
-        <span className="menu-lang-switch__panel" data-variant={variant} aria-hidden="true">
-          <span className="menu-lang-switch__thumb" />
-          <span
-            className={`menu-lang-switch__label${variant === 'fr' ? ' menu-lang-switch__label--on' : ''}`}
-            lang="fr"
-          >
-            {langToggleFr}
-          </span>
-          <span
-            className={`menu-lang-switch__label${variant === 'en' ? ' menu-lang-switch__label--on' : ''}`}
-            lang="en"
-          >
-            {langToggleEn}
-          </span>
-        </span>
-      </button>
+      <div className="menu-lang-switch" role="group" aria-label={`${langToggleFr} / ${langToggleEn}`}>
+        <div className="menu-lang-switch__panel" data-variant={variant}>
+          <span className="menu-lang-switch__thumb" aria-hidden="true" />
+          <button type="button" className={`menu-lang-switch__label${variant === 'fr' ? ' menu-lang-switch__label--on' : ''}`}
+            lang="fr" aria-pressed={variant === 'fr'} aria-describedby={describedBy} aria-controls="menu-pdf-viewer-media-stack"
+            onClick={variant === 'fr' ? undefined : onToggle}>{langToggleFr}</button>
+          <button type="button" className={`menu-lang-switch__label${variant === 'en' ? ' menu-lang-switch__label--on' : ''}`}
+            lang="en" aria-pressed={variant === 'en'} aria-describedby={describedBy} aria-controls="menu-pdf-viewer-media-stack"
+            onClick={variant === 'en' ? undefined : onToggle}>{langToggleEn}</button>
+        </div>
+      </div>
     </div>
   )
 }

@@ -10,6 +10,8 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { defaultLocale, type Locale } from '@/lib/i18n/config'
 import { fr } from '@/lib/i18n/fr'
 import { localeHref, stripLocalePrefix } from '@/lib/i18n/locale-path'
+import { NewYearMenuVisibility } from '@/components/new-year-menu-visibility'
+import { supportsSeasonalEvents } from '@/lib/seasonal-events'
 import type { Dictionary } from '@/lib/i18n/types'
 
 function CalendarDaysIcon() {
@@ -46,13 +48,26 @@ function ReservationCta({
 function HeaderNav({
   dictionary,
   locale,
+  initialNewYearActive,
 }: {
   dictionary: Dictionary
   locale: Locale
+  initialNewYearActive: boolean
 }) {
   const { pathname } = stripLocalePrefix(usePathname() ?? '/')
   return (
     <nav id="main-nav" className="main-nav" aria-label={dictionary.nav.ariaMain}>
+      {initialNewYearActive && supportsSeasonalEvents(locale) && (
+        <NewYearMenuVisibility initialActive={initialNewYearActive}>
+          <a className="nav-new-year" href="#menu-reveillon" onClick={() => {
+            const toggle = document.getElementById(NAV_TOGGLE_ID) as HTMLInputElement | null
+            if (toggle?.checked) {
+              toggle.checked = false
+              toggle.dispatchEvent(new Event('change', { bubbles: true }))
+            }
+          }}>{locale === 'fr' ? 'Nouvel An' : "New Year's Eve"}</a>
+        </NewYearMenuVisibility>
+      )}
       {navItems.map((item) => {
         const active = isNavActive(pathname, item.href)
         const className = [
@@ -85,9 +100,11 @@ function HeaderNav({
 export function HeaderShell({
   locale = defaultLocale,
   dictionary = fr,
+  initialNewYearActive = false,
 }: {
   locale?: Locale
   dictionary?: Dictionary
+  initialNewYearActive?: boolean
 }) {
   const { pathname } = stripLocalePrefix(usePathname() ?? '/')
 
@@ -112,7 +129,7 @@ export function HeaderShell({
         />
         <span>TIFINAGH</span>
       </Link>
-      <HeaderNav dictionary={dictionary} locale={locale} />
+      <HeaderNav dictionary={dictionary} locale={locale} initialNewYearActive={initialNewYearActive} />
       <div className="header-tools">
         <HeaderMenuToggle
           menuButton={dictionary.nav.menuButton}

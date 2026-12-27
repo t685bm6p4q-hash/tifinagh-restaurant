@@ -2,6 +2,8 @@ import { LocalizedLink } from '@/components/localized-link'
 import { Header, Footer, MainContent } from '@/components/site-shell'
 import { HomeMealTimesHighlight } from '@/components/home-meal-times-highlight'
 import { HomeMenuChoices } from '@/components/home-menu-choices'
+import { isNewYearMenuActive } from '@/lib/seasonal-events'
+import { HomeNewYearHero, HomeNewYearMenu, HomeBourguignon } from '@/components/home-seasonal-specials'
 import { TonightStrip } from '@/components/tonight-strip'
 import { BookingChannels } from '@/components/booking-channels'
 import { SectionHeading } from '@/src/components/molecules/section-heading'
@@ -30,7 +32,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
 
   return (
     <>
-      <Header />
+      <Header initialNewYearActive={isNewYearMenuActive()} />
       <MainContent>
 
         {/* ── Hero (LCP) — avant le bandeau info pour decouverte HTML prioritaire ── */}
@@ -98,6 +100,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
               </LocalizedLink>
             </div>
           </div>
+          <HomeNewYearHero locale={locale} />
         </section>
 
         <TonightStrip />
@@ -152,6 +155,9 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
           </div>
         </section>
 
+        <HomeBourguignon locale={locale} />
+        <HomeNewYearMenu locale={locale} />
+
         {/* ── Bandeau Carte ─────────────────────────────── */}
         <section className="home-banner">
           <div className="home-banner-overlay">
@@ -162,7 +168,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
           </div>
         </section>
 
-        {/* ── Aperçu de la carte ────────────────────────── */}
+        {/* ── Carte complète ────────────────────────── */}
         <section className="menu-preview section section-dark">
           <SectionHeading
             eyebrow={dictionary.home.menuEyebrow}
@@ -170,10 +176,10 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             text={dictionary.home.menuText}
           />
           <div className="menu-columns">
-            {menu.slice(0, 2).map((section) => (
+            {menu.map((section) => (
               <div className="menu-group" key={section.title}>
                 <h3>{section.title}</h3>
-                {section.items.slice(0, 3).map((item) => (
+                {section.items.map((item) => (
                   <div className="menu-item" key={item.name}>
                     <div>
                       <strong>{item.name}</strong>
