@@ -4638,9 +4638,9 @@ a.nav-cta:hover {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   min-height: 34px;
-  padding: 6px 9px;
+  padding: 6px 20px;
   color: #fff1bd;
   border: 2px solid transparent;
   background: linear-gradient(150deg, #30281a, #181a17) padding-box, var(--gold-edge) border-box;
@@ -4694,7 +4694,7 @@ a.nav-cta:hover {
 .main-nav a.nav-new-year:not(.nav-menu-jour):focus-visible { outline: 2px solid #fff1bd; outline-offset: 3px; }
 @media (max-width: 1380px) {
   .main-nav a.nav-new-year:not(.nav-menu-jour) {
-    justify-content: space-between;
+    justify-content: center;
     font-size: clamp(18px, 3.8vw, 23px);
     min-height: 48px;
     margin-top: 12px;
@@ -4929,16 +4929,16 @@ body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animati
 .hero:has(.hero-champagne-flute) { --flute-center: 50%; --flute-top: 190px; --flute-width: clamp(120px, 11vw, 165px); }
 .hero-champagne-flute {
   position: absolute; inset-inline-start: var(--flute-center); top: var(--flute-top);
-  display: block; width: var(--flute-width); height: auto; opacity: .63;
+  display: block; width: var(--flute-width); height: auto; opacity: .72;
   transform: translateX(-50%); pointer-events: none; z-index: 1;
   aspect-ratio: 272 / 676; object-fit: contain;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
 }
 html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 .hero:has(.hero-champagne-flute) .hero-content { z-index: 2; }
 @media (max-width: 880px) {
   .hero:has(.hero-champagne-flute) { --flute-center: 50%; --flute-top: 245px; --flute-width: 138px; }
-  .hero-champagne-flute { opacity: .48; }
+  .hero-champagne-flute { opacity: .58; }
 }
 
 /* Sur le pouce : centre le titre et la dernière rangée sur grand écran. */

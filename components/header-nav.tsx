@@ -92,7 +92,6 @@ function HeaderNav({
             }
           }}>
             <span className="nav-new-year-label">{locale === 'fr' ? 'Nouvel An' : "New Year's Eve"}</span>
-            <span className="nav-new-year-bubbles" aria-hidden="true" />
           </a>
         </NewYearMenuVisibility>
       )}
