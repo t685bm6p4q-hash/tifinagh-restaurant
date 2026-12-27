@@ -24,7 +24,11 @@
     "images:map-preview": "node scripts/generate-map-preview.mjs",
     "images:fix-logos": "node scripts/fix-logo-transparency.mjs",
     "icons:generate": "node scripts/generate-favicons.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:secrets:staged": "node scripts/check-secrets.mjs --staged",
+    "check:secrets:repo": "node scripts/check-secrets.mjs --repo",
+    "check:secrets:history": "node scripts/check-secrets.mjs --history",
+    "check:secrets:bundle": "node scripts/check-secrets.mjs --bundle"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",

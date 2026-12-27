@@ -1,3 +1,4 @@
+import { isBlobConfigured } from '@/lib/menu-storage-env'
 import type { NextRequest } from 'next/server'
 import { adminBodyError, adminJson, boundedAdminBody, checkAdminWrite } from '@/lib/admin-write-guards'
 import { isAdminAuthorized, isAdminAuthorizedForMenuUpload } from '@/lib/admin-auth'
@@ -5,7 +6,6 @@ import { probeMenuBlobAccess } from '@/lib/menu-blob-access-probe'
 import { getMenuStorageOverview } from '@/lib/menu-kind'
 import { processMenuUploadFile } from '@/lib/menu-upload-process'
 import {
-  isBlobConfigured,
   MAX_MENU_SOURCE_BYTES,
   menuBlobPathname,
   menuPdfApiUrl,

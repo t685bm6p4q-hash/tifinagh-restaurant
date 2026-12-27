@@ -1,3 +1,4 @@
+import { isBlobConfigured } from '@/lib/menu-storage-env'
 import { head } from '@vercel/blob'
 import { readMenuBlob, readMenuBlobPrefix } from '@/lib/menu-blob-store'
 import { unstable_cache } from 'next/cache'
@@ -7,7 +8,6 @@ import path from 'node:path'
 import { cache } from 'react'
 import {
   menuBlobPathname,
-  isBlobConfigured,
   menuKindFromContentType,
   sniffMenuContentType,
   type MenuDayVariant,

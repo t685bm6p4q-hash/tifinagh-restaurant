@@ -1,8 +1,9 @@
+import { isBlobConfigured } from '@/lib/menu-storage-env'
 import { readMenuBlob, writePrivateMenuBlob } from '@/lib/menu-blob-store'
 import { unstable_cache } from 'next/cache'
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { isBlobConfigured, type MenuDayVariant } from '@/lib/menu-pdf'
+import { type MenuDayVariant } from '@/lib/menu-pdf'
 import { normalizeMenuDishesText, type MenuDishesTexts } from '@/lib/menu-dishes-format'
 import { MENU_PUBLIC_CACHE_TAG } from '@/lib/menu-public-cache'
 

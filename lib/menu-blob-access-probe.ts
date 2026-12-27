@@ -1,3 +1,4 @@
+import 'server-only'
 import { get } from '@vercel/blob'
 
 export type MenuBlobAccessProbe = {

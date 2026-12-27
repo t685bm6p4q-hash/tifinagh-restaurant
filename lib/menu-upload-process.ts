@@ -1,3 +1,4 @@
+import { isBlobConfigured } from '@/lib/menu-storage-env'
 import { writeFile } from 'fs/promises'
 import { join } from 'path'
 import { writePrivateMenuBlob } from '@/lib/menu-blob-store'
@@ -6,7 +7,6 @@ import { validateOptimizedMenuWebp } from '@/lib/validate-menu-webp'
 import { MENU_IMAGE_MAX_INPUT_PIXELS } from '@/lib/menu-image-display'
 import { revalidateMenuPublicCache } from '@/lib/menu-public-cache'
 import {
-  isBlobConfigured,
   isMenuSourceWithinLimit,
   MAX_MENU_UPLOAD_BYTES,
   menuBlobPathname,
