@@ -9,6 +9,7 @@ export function NewYearMenuContent({ locale, bookingLocale = locale, showPoster 
   const event = seasonalEvents[locale].newYear
   const viewer = {
     url: event.poster,
+    posterWidth: event.posterWidth, posterHeight: event.posterHeight,
     title: `${event.title} · ${event.date} · ${event.price}`,
     openLabel: event.posterLabel,
     closeLabel: locale === 'fr' ? 'Fermer' : 'Close',

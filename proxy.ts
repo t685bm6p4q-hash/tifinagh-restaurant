@@ -24,6 +24,7 @@ import {
   stripLocalePrefix,
 } from '@/lib/i18n/locale-path'
 import { appendHomeHeroEarlyHints, isHomeMarketingPath } from '@/lib/home-lcp-early-hints'
+import { isNewYearMenuActive } from '@/lib/seasonal-events'
 import { isMarketingPublicPath } from '@/lib/marketing-public-paths'
 
 function applyCspNonceToHeaders(requestHeaders: Headers, nonce: string): string {
@@ -88,7 +89,7 @@ function withMarketingResponse(
     syncLocalePathCookie(response, options.localeFromPath)
   }
   if (isHomeMarketingPath(pathname)) {
-    appendHomeHeroEarlyHints(response)
+    appendHomeHeroEarlyHints(response, isNewYearMenuActive())
   }
   void options?.method
   return response

@@ -4578,7 +4578,7 @@ a.nav-cta:hover {
 .seasonal-poster-dialog-tools .button { min-height: 44px; color: #fff3d3; background: #161512ed; border: 1px solid #d5b777; cursor: pointer; pointer-events: auto; }
 .seasonal-poster-dialog-close { width: 44px; min-width: 44px; padding: 0; font-size: 24px; }
 .seasonal-poster-dialog-view { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; display: grid; place-items: center; }
-.seasonal-poster-dialog-view img { display: block; width: min(100%, calc(100dvh * 2 / 3)); height: auto; max-height: 100dvh; object-fit: contain; margin: auto; }
+.seasonal-poster-dialog-view img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100dvh; object-fit: contain; margin: auto; }
 .seasonal-poster-dialog-view[data-zoomed='true'] { display: block; }
 .seasonal-poster-dialog-view[data-zoomed='true'] img { width: min(1024px, 160vw); height: auto; max-width: none; max-height: none; margin: 56px auto 0; }
 .hero-new-year-text-card {
@@ -4600,7 +4600,7 @@ a.nav-cta:hover {
 .seasonal-bourguignon-copy h2, .seasonal-new-year-heading h2 { font: 400 clamp(30px, 4vw, 48px)/1.13 Georgia, serif; margin: 0 0 18px; }
 .seasonal-bourguignon-copy p, .seasonal-new-year-heading p:not(.eyebrow) { color: var(--foreground); }
 .seasonal-bourguignon-copy li { margin-block: 7px; }
-.seasonal-bourguignon-copy .button { margin-top: 10px; }
+.seasonal-bourguignon-copy > .button { display: flex; width: fit-content; max-width: 100%; margin: 10px auto 0; }
 .seasonal-new-year.section {
   scroll-margin-top: 100px;
   padding-block: 52px;
@@ -4967,13 +4967,13 @@ body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne-group i
 .hero:has(.hero-champagne-flute) .hero-content .actions { position: relative; }
 .hero-champagne-flute {
   position: absolute; inset-inline-start: 43vw; bottom: calc(100% + 10px);
-  display: block; width: var(--flute-width); height: auto; opacity: .88;
+  display: block; width: var(--flute-width); height: auto; opacity: .80;
   transform: translateX(-50%); pointer-events: none; z-index: -1;
   aspect-ratio: 244 / 891; object-fit: contain;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 1%, #000 99%, transparent 100%);
+  --pour-rise: 154px; --neck-width: 28px;
 }
 html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
-.hero-champagne-flute-still { display: block; width: 100%; height: auto; }
+.hero-champagne-flute-still { display: block; width: 100%; height: auto; mask-image: linear-gradient(to bottom, transparent 0%, #000 1%, #000 99%, transparent 100%); }
 .hero .hero-flute-overlay {
   position: absolute; display: block; inset: auto; left: 7.377%; top: 16.498%;
   width: 85.246%; height: 42.649%; margin: 0; pointer-events: none;
@@ -4983,7 +4983,7 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 
 @media (max-width: 880px) {
   .hero:has(.hero-champagne-flute) { --flute-width: 81.67px; }
-  .hero-champagne-flute { inset-inline-start: 50%; opacity: .78; }
+  .hero-champagne-flute { inset-inline-start: 50%; opacity: .78; --pour-rise: 208px; --neck-width: 24px; }
 }
 
 /* Le réveillon : mouvement doux et synchrone, sans modifier la taille du verre. */
@@ -5063,4 +5063,101 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 }
 @media (forced-colors: active) {
   .reviews .review-card .stars { background: none; color: CanvasText; }
+}
+
+/* Les deux liserés sont dans le raster validé : pas de troisième bord superposé. */
+.hero-new-year-poster--framed { border-color: transparent; }
+/* Filet réel et liquide : superposition indépendante, même durée de boucle, aucune animation en mode réduit. */
+.hero .hero-flute-filet { left: 45.082%; top: 0; width: 19.262%; height: 18.967%; }
+
+/* Le filet visible prolonge la vraie vidéo jusqu'au bord supérieur du hero. */
+.hero .hero-flute-stream {
+  left: 45.082%; top: auto; bottom: 100%; width: 19.262%; height: var(--pour-rise);
+  opacity: .72; mask-image: linear-gradient(to bottom, #000b 0%, #000 7%, #000 100%);
+}
+/* Seul le vrai goulot apparaît dans le hero, sous les commandes. */
+.hero .hero-pour-neck {
+  position: absolute; display: block; pointer-events: none; opacity: .9;
+  width: var(--neck-width); left: calc(52% - var(--neck-width) * .8481);
+  top: calc(-1 * var(--pour-rise) - var(--neck-width) * .7468);
+}
+.hero .hero-pour-neck img { display: block; width: 100%; height: auto; aspect-ratio: 79 / 68; }
+@media (prefers-reduced-motion: reduce) { .hero .hero-pour-neck { display: none; } }
+/* Deux points lumineux restent près du cercle logo, en plus de ceux au centre. */
+.navbar-champagne-group:nth-child(1) i:nth-child(1),
+.navbar-champagne-group:nth-child(1) i:nth-child(4) { --bubble-rest-opacity: .38; }
+html[dir='rtl'] body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --drift: 44vw; }
+@media (max-width: 880px) {
+  html[dir='rtl'] body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --drift: 35vw; }
+}
+
+/* Ambiance Réveillon : léger réglage d’exposition, composition réelle préservée. */
+.hero-image--reveillon { filter: brightness(.90) saturate(.97); }
+
+/* Le cartouche du Réveillon seulement : titre, date, prix, inclusions et lien centrés. */
+.hero-meal-times--new-year { text-align: center; }
+
+/* Or pâle réservé aux accents et aux titres, jamais aux prix. Le métal des étoiles et liserés reste inchangé. */
+:root { --gold-pale: #f0d384; }
+.eyebrow,
+.hero h1 em,
+.menu-page .menu-group h2,
+.menu-dishes__category,
+.menu-jour-page .page-intro--menu-jour .menu-jour-updated-at,
+.menu-jour-service-rates__label,
+.menu-cross-link-icon,
+.hero-meal-times-title:not(.hero-meal-times-event-title),
+.hero-meal-times-link,
+.review-card cite,
+.review-card-summary-author,
+.tonight-strip-strong,
+.tonight-strip a:hover,
+.text-link,
+.text-link:hover,
+.main-nav a.nav-active:not(.nav-menu-jour):not(.nav-new-year),
+.lang-option.is-active,
+.lang-switcher[open] .lang-switcher-trigger,
+.site-header .menu-toggle,
+.legal-card h2,
+.local-card h2,
+.around-link-card strong,
+.map-section-address-label {
+  color: var(--gold-pale);
+}
+.main-nav a.nav-menu-jour,
+.main-nav a.nav-menu-jour:hover,
+.main-nav a.nav-menu-jour.nav-active,
+a.nav-cta,
+a.nav-cta:hover,
+.button-carte-link,
+.button-carte-link:hover {
+  color: var(--gold-pale) !important;
+}
+
+/* Pied de page plus compact, sans retirer liens, coordonnées ni horaires. */
+.footer { padding-top: 40px; }
+.footer-grid { gap: 24px; }
+.footer .copyright { margin-top: 24px; padding-top: 12px; }
+@media (max-width: 700px) {
+  .footer { padding: 28px max(16px, 5vw) 16px; }
+  .footer-grid { gap: 18px; }
+  .footer-grid > div { min-width: 0; }
+  .footer-grid > div:first-child > p { margin: 6px 0; }
+  .footer-hours { margin-top: 10px; }
+  .footer h2 { margin-bottom: 6px; }
+  .footer-explore-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .footer-explore-list .footer-link { display: flex; align-items: center; min-height: 44px; padding-block: 6px; overflow-wrap: anywhere; }
+  .footer-metro-list { gap: 4px; }
+  .footer-local-links { margin-top: 10px; }
+  .footer-grid > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: start; }
+  .footer-grid > div:last-child > h2, .footer-grid > div:last-child .social-links { grid-column: 1 / -1; }
+  .footer-grid > div:last-child > .footer-link { display: flex; align-items: center; min-height: 44px; margin-top: 0; overflow-wrap: anywhere; }
+  .footer .social-links { margin: 6px 0 8px; gap: 8px; }
+  .footer .copyright { margin-top: 18px; padding-top: 10px; }
+}
+@media (min-width: 361px) and (max-width: 700px) {
+  .footer-grid > div:first-child { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 14px; align-items: start; }
+  .footer-grid > div:first-child > .footer-brand { grid-column: 1 / -1; }
+  .footer-grid > div:first-child > p { grid-column: 1; }
+  .footer-grid > div:first-child > .footer-hours { grid-column: 2; grid-row: 2 / 4; margin-top: 6px; }
 }

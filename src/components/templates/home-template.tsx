@@ -2,7 +2,7 @@ import { LocalizedLink } from '@/components/localized-link'
 import { Header, Footer, MainContent } from '@/components/site-shell'
 import { HomeMealTimesHighlight } from '@/components/home-meal-times-highlight'
 import { HomeMenuChoices } from '@/components/home-menu-choices'
-import { isNewYearMenuActive } from '@/lib/seasonal-events'
+import { HomeHeroPicture } from '@/components/home-hero-picture'
 import { HomeNewYearHero, HomeNewYearMenu, HomeNewYearFlute, HomeBourguignon } from '@/components/home-seasonal-specials'
 import { TonightStrip } from '@/components/tonight-strip'
 import { BookingChannels } from '@/components/booking-channels'
@@ -23,9 +23,10 @@ import { getUxExtra, localizeMenu, localizeTestimonials } from '@/lib/i18n'
 type HomeTemplateProps = {
   locale: Locale
   dictionary: Dictionary
+  initialNewYearActive: boolean
 }
 
-export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
+export function HomeTemplate({ locale, dictionary, initialNewYearActive }: HomeTemplateProps) {
   const ux = getUxExtra(locale)
   const menu = localizeMenu(dictionary)
   const reviews = localizeTestimonials(dictionary)
@@ -33,7 +34,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
 
   return (
     <>
-      <Header initialNewYearActive={isNewYearMenuActive()} />
+      <Header initialNewYearActive={initialNewYearActive} />
       <MainContent>
 
         {/* ── Hero (LCP) — avant le bandeau info pour decouverte HTML prioritaire ── */}
@@ -49,40 +50,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             padding: '80px 7vw',
           }}
         >
-          <picture
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'block',
-              width: '100%',
-              height: '100%',
-              margin: 0,
-            }}
-          >
-            <source media="(min-width: 769px)" srcSet="/images/hero-salle-640.avif" type="image/avif" />
-            <source media="(min-width: 769px)" srcSet="/images/hero-salle-640.webp" type="image/webp" />
-            <source media="(max-width: 768px)" srcSet="/images/hero-salle-480.avif" type="image/avif" />
-            <source media="(max-width: 768px)" srcSet="/images/hero-salle-480.webp" type="image/webp" />
-            <img
-              className="hero-image"
-              src="/images/hero-salle-480.avif"
-              alt={dictionary.home.heroImageAlt}
-              width={480}
-              height={320}
-              sizes="100vw"
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'center',
-              }}
-            />
-          </picture>
+          <HomeHeroPicture alt={dictionary.home.heroImageAlt} initialActive={initialNewYearActive} />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="eyebrow">{dictionary.home.heroEyebrow}</p>

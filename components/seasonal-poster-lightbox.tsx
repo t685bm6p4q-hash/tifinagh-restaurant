@@ -11,6 +11,8 @@ type SeasonalPosterLightboxProps = {
   zoomInLabel: string
   zoomOutLabel: string
   discoverLabel?: string
+  posterWidth?: number
+  posterHeight?: number
   posterClassName?: string
   triggerClassName?: string
   triggerMode?: 'image' | 'text'
@@ -18,7 +20,7 @@ type SeasonalPosterLightboxProps = {
 
 export function SeasonalPosterLightbox({
   url, title, openLabel, closeLabel, zoomInLabel, zoomOutLabel, discoverLabel,
-  posterClassName = "hero-new-year-poster", triggerClassName = "hero-new-year-poster-trigger", triggerMode = "image",
+  posterWidth = 1024, posterHeight = 1536, posterClassName = "hero-new-year-poster", triggerClassName = "hero-new-year-poster-trigger", triggerMode = "image",
 }: SeasonalPosterLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -52,7 +54,7 @@ export function SeasonalPosterLightbox({
       <button ref={triggerRef} type="button" className={triggerClassName}
         aria-label={openLabel} aria-haspopup="dialog" onClick={show}>
         {triggerMode === 'text' ? openLabel : <Image unoptimized className={posterClassName} src={url} alt={title}
-          width={1024} height={1536} loading="lazy" decoding="async" fetchPriority="low" />}
+          width={posterWidth} height={posterHeight} loading="lazy" decoding="async" fetchPriority="low" />}
       </button>
       {discoverLabel && <a className="hero-new-year-link hero-new-year-caption" href="#menu-reveillon">
         {discoverLabel} <span aria-hidden="true">↓</span>
@@ -67,7 +69,7 @@ export function SeasonalPosterLightbox({
                 onClick={() => dialogRef.current?.close()}>×</button>
             </div>
             <div className="seasonal-poster-dialog-view" data-zoomed={zoomed ? 'true' : 'false'}>
-              <Image unoptimized src={url} alt={title} width={1024} height={1536} decoding="async" />
+              <Image unoptimized src={url} alt={title} width={posterWidth} height={posterHeight} decoding="async" />
             </div>
           </>
         )}

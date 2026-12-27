@@ -1,19 +1,12 @@
 import { preload } from 'react-dom'
 
-const HERO_LCP_LINKS = [
-  {
-    href: '/images/hero-salle-480.avif',
-    media: '(max-width: 768px)',
-  },
-  {
-    href: '/images/hero-salle-640.avif',
-    media: '(min-width: 769px)',
-  },
-] as const
+import { getHomeHeroLcpLinks } from './home-lcp-early-hints'
 
 /** Hint React + `<link rel="preload">` — accueil uniquement, avant le reste du rendu. */
-export function preloadHomeHeroLcp(): void {
-  for (const { href } of HERO_LCP_LINKS) {
+export function preloadHomeHeroLcp(seasonal: boolean): void {
+  // En saison, les liens HTML conditionnels par media évitent deux preloads React sans media.
+  if (seasonal) return
+  for (const { href } of getHomeHeroLcpLinks(false)) {
     preload(href, {
       as: 'image',
       fetchPriority: 'high',
@@ -37,11 +30,11 @@ export function HomeHeroCriticalCss() {
   )
 }
 
-export function HomeHeroLcpPreloadLinks() {
+export function HomeHeroLcpPreloadLinks({ seasonal }: { seasonal: boolean }) {
   return (
     <>
       <HomeHeroCriticalCss />
-      {HERO_LCP_LINKS.map(({ href, media }) => (
+      {getHomeHeroLcpLinks(seasonal).map(({ href, media }) => (
         <link
           key={href}
           rel="preload"
