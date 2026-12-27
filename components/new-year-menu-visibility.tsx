@@ -26,7 +26,7 @@ export function useNewYearActive(initialActive: boolean) {
   return useSyncExternalStore(subscribeToExpiry, isNewYearMenuActive, () => initialActive)
 }
 
-export function NewYearMenuVisibility({ initialActive, children }: { initialActive: boolean; children: ReactNode }) {
+export function NewYearMenuVisibility({ initialActive, children, fallback = null }: { initialActive: boolean; children: ReactNode; fallback?: ReactNode }) {
   const active = useNewYearActive(initialActive)
-  return active ? children : null
+  return active ? children : fallback
 }

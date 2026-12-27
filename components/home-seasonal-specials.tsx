@@ -13,7 +13,7 @@ export function HomeNewYearFlute() {
         <Image unoptimized className="hero-champagne-flute-still" src="/images/events/tifinagh-flute-reelle-static-v1.webp" alt="" width={272} height={676} loading="lazy" decoding="async" fetchPriority="low" />
         <picture className="hero-flute-overlay">
           <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-bulles-reelles-overlay-v1.webp" type="image/webp" />
-          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={120} height={215} loading="lazy" decoding="async" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={120} height={215} loading="eager" decoding="async" fetchPriority="auto" />
         </picture>
       </span>
     </NewYearMenuVisibility>
@@ -41,9 +41,13 @@ export function HomeBourguignon({ locale }: { locale: Locale }) {
   return (
     <section lang={contentLocale} dir="ltr" className="seasonal-bourguignon section" aria-labelledby="bourguignon-title">
       {event.poster && (
-        <a className="seasonal-bourguignon-visual" href={event.poster} target="_blank" rel="noopener noreferrer" aria-label={event.posterLabel}>
-          <Image unoptimized src={event.poster} alt="" width={1024} height={1536} decoding="async" loading="lazy" />
-        </a>
+        <div className="seasonal-bourguignon-visual">
+          <SeasonalPosterLightbox url={event.poster} title={event.title} openLabel={event.posterLabel}
+            closeLabel={contentLocale === 'fr' ? 'Fermer' : 'Close'}
+            zoomInLabel={contentLocale === 'fr' ? 'Agrandir' : 'Zoom in'}
+            zoomOutLabel={contentLocale === 'fr' ? 'Réduire' : 'Zoom out'}
+            posterClassName="" triggerClassName="seasonal-bourguignon-poster-trigger" />
+        </div>
       )}
       <div className="seasonal-bourguignon-copy">
         <p className="eyebrow">{event.eyebrow}</p>

@@ -1,15 +1,18 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { NewYearMenuContent } from '@/components/new-year-menu-content'
 import { useNewYearActive } from '@/components/new-year-menu-visibility'
 import { seasonalLocale } from '@/lib/seasonal-events'
-import type { Locale } from '@/lib/i18n/config'
+import { localeCookieName } from '@/lib/i18n/config'
+import { pulseUiHaptic } from '@/lib/ui-haptic'
 import { MenuDishesDetails } from '@/components/menu/menu-dishes-details'
 import { MenuLangSwitch } from '@/components/menu/menu-lang-switch'
 import { MenuFloatingFullscreenBadges } from '@/components/menu/menu-floating-fullscreen-badges'
 import { MenuMediaPreview } from '@/components/menu/menu-media-preview'
+import { MenuPdfInlineControls } from '@/components/menu/menu-pdf-inline-controls'
 import { useMenuViewerState } from '@/components/menu/use-menu-viewer-state'
 import { MenuShareButton } from '@/components/menu-share-button'
 import { localeHref } from '@/lib/i18n/locale-path'
@@ -22,7 +25,7 @@ const MenuPdfFullscreen = dynamic(
 )
 
 export function MenuPdfViewerClient(
-  props: MenuPdfViewerClientProps & { children?: ReactNode; dailyExtras?: ReactNode; initialSeasonalActive: boolean },
+  props: MenuPdfViewerClientProps & { children?: ReactNode; dailyExtras?: ReactNode; initialSeasonalActive: boolean; initialMenuType?: 'daily' | 'new-year' },
 ) {
   const {
     initialSnapshotKey,
@@ -34,21 +37,40 @@ export function MenuPdfViewerClient(
     children,
     dailyExtras,
     initialSeasonalActive,
+    initialMenuType = 'daily',
     ...stateInput
   } = props
   const state = useMenuViewerState(stateInput)
   const usesServerMedia = state.mediaKey === initialSnapshotKey
-  const [menuType, setMenuType] = useState<'daily' | 'new-year'>('daily')
+  const mediaStackRef = useRef<HTMLDivElement>(null)
+  const [pdfPlaceholderHeight, setPdfPlaceholderHeight] = useState(0)
+  const inlinePdfFullscreen = state.fullscreen && state.displayKind === 'pdf'
+  const openMenuFullscreen = () => {
+    if (state.displayKind === 'pdf') setPdfPlaceholderHeight(mediaStackRef.current?.getBoundingClientRect().height ?? 0)
+    state.openFullscreen()
+  }
+  const router = useRouter()
+  const [menuType, setMenuType] = useState<'daily' | 'new-year'>(initialMenuType)
+  const selectMenuType = (next: 'daily' | 'new-year') => {
+    setMenuType(next)
+    const url = new URL(location.href)
+    if (next === 'new-year') url.searchParams.set('menu', 'nouvel-an')
+    else url.searchParams.delete('menu')
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  }
   const newYearActive = useNewYearActive(initialSeasonalActive)
   const seasonalAvailable = newYearActive
   const showSeasonal = seasonalAvailable && menuType === 'new-year'
-  const [seasonalChoice, setSeasonalChoice] = useState<{ base: Locale; variant: 'fr' | 'en' } | null>(null)
-  const seasonalVariant = seasonalChoice?.base === locale ? seasonalChoice.variant : seasonalLocale(locale)
+  const seasonalVariant = seasonalLocale(locale)
   const displayedVariant = showSeasonal ? seasonalVariant : state.variant
-  const toggleLanguage = () => {
-    const next = displayedVariant === 'fr' ? 'en' : 'fr'
-    setSeasonalChoice({ base: locale, variant: next })
-    if (state.variant !== next) state.toggleMenuLang()
+  const selectLanguage = (next: 'fr' | 'en') => {
+    if (locale === next) return
+    pulseUiHaptic()
+    // Même cookie que le sélecteur global, sans invalider le cache du site
+    // entier pour une navigation locale et sans modifier les traductions.
+    document.cookie = `${localeCookieName}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+    const query = showSeasonal ? '?menu=nouvel-an' : ''
+    router.replace(localeHref('/menu-du-jour', next) + query, { scroll: false })
   }
   const french = locale === 'fr'
   const dailyLabel = french ? 'Menu du jour' : 'Today’s menu'
@@ -60,15 +82,11 @@ export function MenuPdfViewerClient(
         langToggleEn={langToggleEn}
         describedBy={!showSeasonal && state.showEnFallback ? 'menu-lang-fallback' : undefined}
         controlsId={showSeasonal ? 'menu-reveillon' : 'menu-pdf-viewer-media-stack'}
-        onToggle={toggleLanguage}
+        onSelect={selectLanguage}
       />
   )
 
-  useEffect(() => {
-    const root = document.getElementById('menu-pdf-viewer-media-stack')
-    if (!root) return
-    root.classList.toggle('menu-pdf-viewer-media-stack--client-media', !usesServerMedia)
-  }, [usesServerMedia, showSeasonal])
+
 
   return (
     <>
@@ -76,8 +94,8 @@ export function MenuPdfViewerClient(
         <div className="menu-viewer-switches">
           {languageSwitch}
           <div className="menu-type-switch" lang={seasonalLocale(locale)} dir="ltr" role="group" aria-label={french ? 'Type de menu' : 'Menu type'}>
-            <button type="button" aria-pressed={!showSeasonal} aria-controls={showSeasonal ? 'menu-reveillon' : 'menu-pdf-viewer-media-stack'} onClick={() => setMenuType('daily')}>{dailyLabel}</button>
-            <button type="button" aria-pressed={showSeasonal} aria-controls={showSeasonal ? 'menu-reveillon' : 'menu-pdf-viewer-media-stack'} onClick={() => setMenuType('new-year')}>{seasonalLabel}</button>
+            <button type="button" aria-pressed={!showSeasonal} aria-controls={showSeasonal ? 'menu-reveillon' : 'menu-pdf-viewer-media-stack'} onClick={() => selectMenuType('daily')}>{dailyLabel}</button>
+            <button type="button" aria-pressed={showSeasonal} aria-controls={showSeasonal ? 'menu-reveillon' : 'menu-pdf-viewer-media-stack'} onClick={() => selectMenuType('new-year')}>{seasonalLabel}</button>
           </div>
         </div>
       ) : languageSwitch}
@@ -89,9 +107,14 @@ export function MenuPdfViewerClient(
         </p>
       ) : null}
 
+      {inlinePdfFullscreen && <div aria-hidden="true" style={{ height: pdfPlaceholderHeight }} />}
       <div
-        className="menu-pdf-viewer-media-stack"
+        ref={mediaStackRef}
+        className={`menu-pdf-viewer-media-stack${!usesServerMedia ? ' menu-pdf-viewer-media-stack--client-media' : ''}${inlinePdfFullscreen ? ' menu-pdf-viewer-media-stack--pdf-fullscreen' : ''}`}
         id="menu-pdf-viewer-media-stack"
+        role={inlinePdfFullscreen ? 'dialog' : undefined}
+        aria-modal={inlinePdfFullscreen ? true : undefined}
+        aria-label={inlinePdfFullscreen ? state.label : undefined}
       >
         {children}
         <MenuMediaPreview
@@ -104,15 +127,15 @@ export function MenuPdfViewerClient(
           servedRevision={state.servedRevision}
           dishesDescribedBy={state.dishesId}
           previewAriaLabel={state.previewAriaLabel}
-          onOpenLightbox={state.openFullscreen}
+          onOpenLightbox={openMenuFullscreen}
           overlayOnly={usesServerMedia}
         />
         <MenuFloatingFullscreenBadges
-          displayKind={state.displayKind}
-          pdfDownloadUrl={state.url}
           labels={state.fullscreenUi}
-          onOpenLightbox={state.openFullscreen}
+          onOpenLightbox={openMenuFullscreen}
         />
+        {inlinePdfFullscreen && <MenuPdfInlineControls dialogRef={mediaStackRef}
+          closeLabel={state.fullscreenUi.back} onClose={state.closeFullscreen} />}
       </div>
 
       {state.dishesId ? (
@@ -130,7 +153,7 @@ export function MenuPdfViewerClient(
         shareText={share.shareText}
       />
 
-      {state.fullscreen ? (
+      {state.fullscreen && !inlinePdfFullscreen ? (
         <MenuPdfFullscreen
           url={state.lightboxUrl}
           label={state.label}

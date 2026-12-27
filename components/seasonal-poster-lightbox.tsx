@@ -10,11 +10,15 @@ type SeasonalPosterLightboxProps = {
   closeLabel: string
   zoomInLabel: string
   zoomOutLabel: string
-  discoverLabel: string
+  discoverLabel?: string
+  posterClassName?: string
+  triggerClassName?: string
+  triggerMode?: 'image' | 'text'
 }
 
 export function SeasonalPosterLightbox({
   url, title, openLabel, closeLabel, zoomInLabel, zoomOutLabel, discoverLabel,
+  posterClassName = "hero-new-year-poster", triggerClassName = "hero-new-year-poster-trigger", triggerMode = "image",
 }: SeasonalPosterLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -45,22 +49,22 @@ export function SeasonalPosterLightbox({
 
   return (
     <>
-      <button ref={triggerRef} type="button" className="hero-new-year-poster-trigger"
+      <button ref={triggerRef} type="button" className={triggerClassName}
         aria-label={openLabel} aria-haspopup="dialog" onClick={show}>
-        <Image unoptimized className="hero-new-year-poster" src={url} alt={title}
-          width={1024} height={1536} loading="lazy" decoding="async" fetchPriority="low" />
+        {triggerMode === 'text' ? openLabel : <Image unoptimized className={posterClassName} src={url} alt={title}
+          width={1024} height={1536} loading="lazy" decoding="async" fetchPriority="low" />}
       </button>
-      <a className="hero-new-year-link hero-new-year-caption" href="#menu-reveillon">
+      {discoverLabel && <a className="hero-new-year-link hero-new-year-caption" href="#menu-reveillon">
         {discoverLabel} <span aria-hidden="true">↓</span>
-      </a>
+      </a>}
       <dialog ref={dialogRef} className="seasonal-poster-dialog" aria-label={title} onClose={onClose}>
         {open && (
           <>
             <div className="seasonal-poster-dialog-tools">
               <button type="button" className="button" onClick={() => setZoomed(value => !value)}
                 aria-pressed={zoomed}>{zoomed ? zoomOutLabel : zoomInLabel}</button>
-              <button ref={closeRef} type="button" className="button" aria-label={closeLabel}
-                onClick={() => dialogRef.current?.close()}>× {closeLabel}</button>
+              <button ref={closeRef} type="button" className="button seasonal-poster-dialog-close" aria-label={closeLabel}
+                onClick={() => dialogRef.current?.close()}>×</button>
             </div>
             <div className="seasonal-poster-dialog-view" data-zoomed={zoomed ? 'true' : 'false'}>
               <Image unoptimized src={url} alt={title} width={1024} height={1536} decoding="async" />

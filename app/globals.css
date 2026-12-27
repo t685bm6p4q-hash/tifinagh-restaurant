@@ -3262,10 +3262,6 @@ select:focus-visible {
   line-height: 1.2;
 }
 
-.menu-pdf-preview-badge--native {
-  display: none;
-}
-
 .menu-pdf-preview-badge:hover,
 .menu-pdf-preview-badge:active {
   color: #fff;
@@ -3282,22 +3278,25 @@ select:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .menu-pdf-viewer-media-stack:has(.menu-pdf-viewer-wrap--pdf) .menu-pdf-preview-badge--lightbox,
-  .menu-pdf-viewer-wrap--pdf .menu-pdf-preview-badge--lightbox {
-    display: none;
-  }
-
-  .menu-pdf-viewer-media-stack:has(.menu-pdf-viewer-wrap--pdf) .menu-pdf-preview-badge--native,
-  .menu-pdf-viewer-wrap--pdf .menu-pdf-preview-badge--native {
-    display: inline-flex;
-  }
-
   .menu-pdf-viewer--embed {
     min-height: min(65vh, 520px);
     height: min(72vh, 640px);
   }
 }
 
+/* Le PDF reste dans son iframe courant, agrandi sur place comme une visionneuse. */
+.menu-pdf-viewer-media-stack--pdf-fullscreen {
+  position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100dvh;
+  padding: calc(68px + env(safe-area-inset-top)) 12px 12px; margin: 0; background: #111210;
+}
+.menu-pdf-viewer-media-stack--pdf-fullscreen > .menu-pdf-viewer-wrap {
+  width: 100%; max-width: none; height: 100%; margin: 0; border-radius: 0;
+}
+.menu-pdf-viewer-media-stack--pdf-fullscreen .menu-pdf-viewer--embed { height: 100%; min-height: 0; }
+.menu-pdf-viewer-media-stack--pdf-fullscreen > .menu-pdf-float-actions,
+.menu-pdf-viewer-media-stack--pdf-fullscreen > .menu-pdf-viewer-wrap--overlay,
+.menu-pdf-viewer-media-stack--pdf-fullscreen .menu-pdf-preview-trigger--overlay { display: none; }
+.menu-pdf-viewer-media-stack--pdf-fullscreen > .menu-pdf-fullscreen-close { grid-area: auto; }
 .menu-pdf-viewer {
   display: block;
   width: 100%;
@@ -4569,16 +4568,19 @@ a.nav-cta:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.hero-new-year-poster-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-.hero-new-year-poster-trigger:focus-visible { outline: 2px solid #fff3d3; outline-offset: 4px; }
-.seasonal-poster-dialog { border: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; background: #111210; color: #fff3d3; overflow: hidden; }
-.seasonal-poster-dialog::backdrop { background: #000c; }
-.seasonal-poster-dialog[open] { display: flex; flex-direction: column; }
-.seasonal-poster-dialog-tools { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px; flex: 0 0 auto; }
-.seasonal-poster-dialog-tools .button { min-height: 44px; color: #fff3d3; background: #24221b; border: 1px solid #d5b777; cursor: pointer; }
-.seasonal-poster-dialog-view { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; text-align: center; }
-.seasonal-poster-dialog-view img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; margin: 0 auto; }
-.seasonal-poster-dialog-view[data-zoomed='true'] img { width: min(1024px, 160vw); height: auto; max-width: none; margin-inline: auto; }
+.hero-new-year-poster-trigger, .seasonal-bourguignon-poster-trigger, .seasonal-new-year-poster-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.hero-new-year-poster-trigger:focus-visible, .seasonal-bourguignon-poster-trigger:focus-visible, .seasonal-new-year-poster-trigger:focus-visible { outline: 2px solid #fff3d3; outline-offset: 4px; }
+/* Affiche entière, sans marge blanche ni barre d'outils qui réduit le cadre. */
+.seasonal-poster-dialog { border: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; background: #000; color: #fff3d3; overflow: hidden; }
+.seasonal-poster-dialog::backdrop { background: #000; }
+.seasonal-poster-dialog[open] { display: block; }
+.seasonal-poster-dialog-tools { position: absolute; z-index: 2; inset: max(8px, env(safe-area-inset-top)) 10px auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; }
+.seasonal-poster-dialog-tools .button { min-height: 44px; color: #fff3d3; background: #161512ed; border: 1px solid #d5b777; cursor: pointer; pointer-events: auto; }
+.seasonal-poster-dialog-close { width: 44px; min-width: 44px; padding: 0; font-size: 24px; }
+.seasonal-poster-dialog-view { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; display: grid; place-items: center; }
+.seasonal-poster-dialog-view img { display: block; width: min(100%, calc(100dvh * 2 / 3)); height: auto; max-height: 100dvh; object-fit: contain; margin: auto; }
+.seasonal-poster-dialog-view[data-zoomed='true'] { display: block; }
+.seasonal-poster-dialog-view[data-zoomed='true'] img { width: min(1024px, 160vw); height: auto; max-width: none; max-height: none; margin: 56px auto 0; }
 .hero-new-year-text-card {
   display: grid; gap: 12px; padding: 30px 20px; text-align: center;
   background: rgba(17, 18, 16, .86); border: 1px solid #d5b777;
@@ -4593,7 +4595,7 @@ a.nav-cta:hover {
   border-top: 1px solid var(--line);
 }
 .seasonal-bourguignon-visual { flex: 0 1 260px; }
-.seasonal-bourguignon-visual img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+.seasonal-bourguignon-poster-trigger > img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
 .seasonal-bourguignon-copy { flex: 1; min-width: 0; max-width: 680px; }
 .seasonal-bourguignon-copy h2, .seasonal-new-year-heading h2 { font: 400 clamp(30px, 4vw, 48px)/1.13 Georgia, serif; margin: 0 0 18px; }
 .seasonal-bourguignon-copy p, .seasonal-new-year-heading p:not(.eyebrow) { color: var(--foreground); }
@@ -4736,11 +4738,24 @@ a.nav-cta:hover {
   color: #fff3d3;
   background: linear-gradient(180deg, #702b36, #541e2c) padding-box, var(--gold-edge) border-box;
 }
+/* Le menu quotidien garde son or métallique, même lorsqu'il n'est pas sélectionné. */
+.menu-type-switch button:first-child {
+  color: #fff3d3;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-edge) border-box;
+}
+.menu-type-switch button:first-child[aria-pressed='true'] {
+  color: #252016;
+  background: var(--gold-fill-solid) padding-box, var(--gold-edge) border-box;
+}
+.menu-type-switch button:first-child[aria-pressed='true']:focus-visible {
+  outline-color: #252016;
+}
 .menu-type-switch button:focus-visible { outline: 2px solid #fff3d3; outline-offset: -3px; }
 .menu-jour-page:has(.menu-type-switch button:last-child[aria-pressed='true']) .menu-jour-updated-at,
 .menu-jour-page:has(.menu-type-switch button:last-child[aria-pressed='true']) .menu-jour-intro-fallback { display: none; }
 .seasonal-new-year-poster { display: block; width: min(100%, 340px); margin: 24px auto; }
-.seasonal-new-year-poster img { display: block; width: 100%; height: auto; object-fit: contain; }
+.seasonal-new-year-poster-trigger > img { display: block; width: 100%; height: auto; object-fit: contain; }
+.seasonal-poster-text-trigger { appearance: none; border: 0; background: transparent; padding: 0; cursor: pointer; }
 @media (max-width: 700px) {
   .menu-viewer-switches { gap: 8px; }
   .menu-type-switch button { font-size: 13px; padding-inline: 8px; }
@@ -4827,7 +4842,8 @@ a.nav-cta:hover {
 .navbar-champagne-group i:nth-child(4), .navbar-champagne-group i:nth-child(6), .navbar-champagne-group i:nth-child(7) {
   border: 0; background: radial-gradient(circle, #fff8e2 0 30%, #f5cf76 52%, transparent 85%); box-shadow: 0 0 6px #ffe2a8, 0 0 2px #fff3cc;
 }
-body:has(.hero-champagne-flute) .site-header:not(.site-header--scrolled) .navbar-champagne { display: block; inset: 0 0 -242px; }
+body:has(.hero-champagne-flute) .navbar-champagne { display: block; inset: 0 0 -242px; }
+body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne { bottom: 0; }
 body:has(.hero-champagne-flute) .navbar-champagne-group { left: 50%; right: auto; bottom: 0; width: 52px; height: 20px; transform: translateX(-50%); }
 body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --drift: -44vw; --flow-phase: .14s; --sway: -12px; }
 body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(2) { --drift: -24vw; --flow-phase: .33s; --sway: 15px; }
@@ -4835,15 +4851,23 @@ body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(3) { --drift: 
 body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(4) { --drift: 24vw; --flow-phase: .23s; --sway: 8px; }
 body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(5) { --drift: 44vw; --flow-phase: .42s; --sway: -16px; }
 body:has(.hero-champagne-flute) .navbar-champagne-group i { animation-name: champagne-single-flow; animation-duration: 3.4s; animation-timing-function: linear; animation-iteration-count: 2; animation-fill-mode: both; opacity: 0; }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(1) { animation-delay: var(--flow-phase, 0s); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(2) { animation-delay: calc(.32s + var(--flow-phase, 0s)); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(3) { animation-delay: calc(.62s + var(--flow-phase, 0s)); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(4) { animation-delay: calc(.94s + var(--flow-phase, 0s)); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(5) { animation-delay: calc(1.24s + var(--flow-phase, 0s)); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(6) { animation-delay: calc(1.53s + var(--flow-phase, 0s)); }
-body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animation-delay: calc(1.82s + var(--flow-phase, 0s)); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(1) { animation-delay: calc(var(--flow-phase, 0s) - 2.25s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(2) { animation-delay: calc(.32s + var(--flow-phase, 0s) - .6s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(3) { animation-delay: calc(.62s + var(--flow-phase, 0s) - .6s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(4) { animation-delay: calc(.94s + var(--flow-phase, 0s) - .6s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(5) { animation-delay: calc(1.24s + var(--flow-phase, 0s) - .6s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(6) { animation-delay: calc(1.53s + var(--flow-phase, 0s) - .6s); }
+body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animation-delay: calc(1.82s + var(--flow-phase, 0s) - .6s); }
 /* Quelques bulles subsistent après la dispersion, sans seconde source animée. */
-.navbar-champagne-group i:nth-child(1), .navbar-champagne-group i:nth-child(5) { --bubble-rest-opacity: .48; }
+@media (min-width: 881px) {
+  .navbar-champagne-group:nth-child(3) i:nth-child(1), .navbar-champagne-group:nth-child(3) i:nth-child(2),
+  .navbar-champagne-group:nth-child(3) i:nth-child(4), .navbar-champagne-group:nth-child(3) i:nth-child(5) { --bubble-rest-opacity: .48; }
+}
+@media (max-width: 880px) {
+  .navbar-champagne-group:nth-child(2) i:nth-child(1), .navbar-champagne-group:nth-child(2) i:nth-child(5) { --bubble-rest-opacity: .48; }
+}
+/* En défilement, seuls les points déjà dispersés restent dans la barre. */
+body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne-group i { animation: none; transform: translate(var(--drift), -7px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
 @keyframes champagne-single-flow {
   0% { transform: translate(0, 0) scale(.5); opacity: 0; }
   9% { opacity: .82; }
@@ -4943,10 +4967,10 @@ body:has(.hero-champagne-flute) .navbar-champagne-group i:nth-child(7) { animati
 .hero:has(.hero-champagne-flute) .hero-content .actions { position: relative; }
 .hero-champagne-flute {
   position: absolute; inset-inline-start: 43vw; bottom: calc(100% + 10px);
-  display: block; width: var(--flute-width); height: auto; opacity: .78;
+  display: block; width: var(--flute-width); height: auto; opacity: .88;
   transform: translateX(-50%); pointer-events: none; z-index: -1;
   aspect-ratio: 272 / 676; object-fit: contain;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 98%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 1%, #000 99%, transparent 100%);
 }
 html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 .hero-champagne-flute-still { display: block; width: 100%; height: auto; }
@@ -4959,7 +4983,7 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 
 @media (max-width: 880px) {
   .hero:has(.hero-champagne-flute) { --flute-width: 120px; }
-  .hero-champagne-flute { inset-inline-start: 50%; opacity: .68; }
+  .hero-champagne-flute { inset-inline-start: 50%; opacity: .78; }
 }
 
 /* Le réveillon : mouvement doux et synchrone, sans modifier la taille du verre. */

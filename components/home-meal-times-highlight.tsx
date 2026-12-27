@@ -1,4 +1,6 @@
 import { LocalizedLink } from '@/components/localized-link'
+import { NewYearMenuVisibility } from '@/components/new-year-menu-visibility'
+import { isNewYearMenuActive, seasonalEvents, seasonalLocale } from '@/lib/seasonal-events'
 import type { Locale } from '@/lib/i18n'
 import type { Dictionary } from '@/lib/i18n/types'
 
@@ -14,7 +16,7 @@ export function HomeMealTimesHighlight({
   copy: HomeMealTimesCopy
   locale: Locale
 }) {
-  return (
+  const daily = (
     <div className="hero-meal-times" aria-label={copy.mealTimesTitle}>
       <p className="hero-meal-times-title">{copy.mealTimesTitle}</p>
       <ul className="hero-meal-times-list">
@@ -25,5 +27,19 @@ export function HomeMealTimesHighlight({
         {copy.mealTimesCta}
       </LocalizedLink>
     </div>
+  )
+  const eventLocale = seasonalLocale(locale)
+  const event = seasonalEvents[eventLocale].newYear
+  return (
+    <NewYearMenuVisibility initialActive={isNewYearMenuActive()} fallback={daily}>
+      <div className="hero-meal-times" lang={eventLocale} dir="ltr" aria-label={event.title}>
+        <p className="hero-meal-times-title">{event.title}</p>
+        <ul className="hero-meal-times-list">
+          <li className="hero-meal-times-item"><strong>{event.date} · {event.price}</strong></li>
+          <li className="hero-meal-times-item">{event.drinks}</li>
+        </ul>
+        <a className="hero-meal-times-link" href="#menu-reveillon">{event.discover}</a>
+      </div>
+    </NewYearMenuVisibility>
   )
 }

@@ -8,7 +8,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { getMenuPdfViewerContext } from '@/lib/menu-pdf-viewer-context'
 
 /** Menu du jour — iframe PDF ou image, avec bascule FR / EN. */
-export async function MenuPdfViewer({ locale, dailyExtras }: { locale: Locale; dailyExtras?: ReactNode }) {
+export async function MenuPdfViewer({ locale, dailyExtras, initialMenuType = 'daily' }: { locale: Locale; dailyExtras?: ReactNode; initialMenuType?: 'daily' | 'new-year' }) {
   const ctx = await getMenuPdfViewerContext(locale)
   const initialSnapshot = buildMenuViewerInitialSnapshot(ctx)
 
@@ -18,6 +18,7 @@ export async function MenuPdfViewer({ locale, dailyExtras }: { locale: Locale; d
       initialSnapshotKey={initialSnapshot.key}
       locale={ctx.locale}
       initialSeasonalActive={isNewYearMenuActive()}
+      initialMenuType={initialMenuType}
       dailyExtras={dailyExtras}
     >
       <MenuMediaPreviewServer snapshot={initialSnapshot} />

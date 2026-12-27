@@ -53,11 +53,15 @@ export function MenuMediaPreview({
           aria-describedby={dishesDescribedBy}
         />
       ) : displayKind === 'pdf' ? (
-        <iframe
-          className="menu-pdf-viewer menu-pdf-viewer--embed"
-          src={embedUrl}
-          title={label}
-        />
+        <>
+          <iframe
+            className="menu-pdf-viewer menu-pdf-viewer--embed"
+            src={embedUrl}
+            title={label}
+          />
+          <button type="button" className="menu-pdf-preview-trigger menu-pdf-preview-trigger--overlay"
+            onClick={onOpenLightbox} aria-label={previewAriaLabel} aria-describedby={dishesDescribedBy} />
+        </>
       ) : (
         <button
           type="button"

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SeasonalPosterLightbox } from '@/components/seasonal-poster-lightbox'
 import Link from 'next/link'
 import { localeHref } from '@/lib/i18n/locale-path'
 import type { Locale } from '@/lib/i18n/config'
@@ -7,6 +7,14 @@ import { seasonalEvents } from '@/lib/seasonal-events'
 /** Le même menu bilingue, sur l'accueil et dans le lecteur Menu du jour. */
 export function NewYearMenuContent({ locale, bookingLocale = locale, showPoster = false }: { locale: 'fr' | 'en'; bookingLocale?: Locale; showPoster?: boolean }) {
   const event = seasonalEvents[locale].newYear
+  const viewer = {
+    url: event.poster,
+    title: `${event.title} · ${event.date} · ${event.price}`,
+    openLabel: event.posterLabel,
+    closeLabel: locale === 'fr' ? 'Fermer' : 'Close',
+    zoomInLabel: locale === 'fr' ? 'Agrandir' : 'Zoom in',
+    zoomOutLabel: locale === 'fr' ? 'Réduire' : 'Zoom out',
+  }
   return (
       <section id="menu-reveillon" lang={locale} dir="ltr" className="seasonal-new-year section" aria-labelledby="menu-reveillon-title">
         <div className="seasonal-new-year-heading">
@@ -16,9 +24,9 @@ export function NewYearMenuContent({ locale, bookingLocale = locale, showPoster 
           <p>{event.drinks}</p>
         </div>
         {showPoster && (
-          <a className="seasonal-new-year-poster" href={event.poster} target="_blank" rel="noopener noreferrer" aria-label={event.posterLabel}>
-            <Image unoptimized src={event.poster} alt="" width={1024} height={1536} loading="lazy" decoding="async" />
-          </a>
+          <div className="seasonal-new-year-poster">
+            <SeasonalPosterLightbox {...viewer} posterClassName="" triggerClassName="seasonal-new-year-poster-trigger" />
+          </div>
         )}
         <div className="seasonal-new-year-courses">
           {event.courses.map((course) => (
@@ -32,7 +40,8 @@ export function NewYearMenuContent({ locale, bookingLocale = locale, showPoster 
         </div>
         <div className="seasonal-new-year-actions">
           <Link href={localeHref("/reservation", bookingLocale)} className="button button-primary" prefetch={false}>{event.book}</Link>
-          {event.poster && <a className="text-link" href={event.poster} target="_blank" rel="noopener noreferrer">{event.posterLabel}</a>}
+          {event.poster && <SeasonalPosterLightbox {...viewer}
+            triggerMode="text" triggerClassName="text-link seasonal-poster-text-trigger" />}
         </div>
       </section>
   )

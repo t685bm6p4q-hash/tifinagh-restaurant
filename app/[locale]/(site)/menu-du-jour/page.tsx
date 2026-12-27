@@ -29,9 +29,10 @@ export async function generateMetadata({ params }: LocalePageParams): Promise<Me
   return buildPageMetadata('menuDuJour', locale, undefined, { description })
 }
 
-export default async function MenuDuJour({ params }: LocalePageParams) {
+export default async function MenuDuJour({ params, searchParams }: LocalePageParams & { searchParams: Promise<{ menu?: string | string[] }> }) {
   const { dictionary, locale } = await initPageI18n(params)
   const d = dictionary.dailyMenuPage
+  const initialMenuType = (await searchParams).menu === 'nouvel-an' ? 'new-year' : 'daily'
   const introDisplay = await resolveDailyMenuIntroDisplay(locale, d)
   const breadcrumbItems = [
     { name: dictionary.nav.home, path: '/' },
@@ -57,7 +58,7 @@ export default async function MenuDuJour({ params }: LocalePageParams) {
         />
 
         <section className="section menu-pdf-section" aria-label={d.introTitle}>
-          <MenuPdfViewer locale={locale} dailyExtras={<MenuDayServicePricing copy={d} />} />
+          <MenuPdfViewer locale={locale} initialMenuType={initialMenuType} dailyExtras={<MenuDayServicePricing copy={d} />} />
         </section>
 
         <section className="section menu-jour-info">
