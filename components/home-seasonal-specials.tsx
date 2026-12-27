@@ -10,10 +10,10 @@ export function HomeNewYearFlute() {
   return (
     <NewYearMenuVisibility initialActive={isNewYearMenuActive()}>
       <span className="hero-champagne-flute" aria-hidden="true">
-        <Image unoptimized className="hero-champagne-flute-still" src="/images/events/tifinagh-flute-reelle-static-v1.webp" alt="" width={272} height={676} loading="lazy" decoding="async" fetchPriority="low" />
+        <Image unoptimized className="hero-champagne-flute-still" src="/images/events/tifinagh-flute-versement-hybride-v2.webp" alt="" width={244} height={891} loading="lazy" decoding="async" fetchPriority="low" />
         <picture className="hero-flute-overlay">
-          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-bulles-reelles-overlay-v1.webp" type="image/webp" />
-          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={120} height={215} loading="eager" decoding="async" fetchPriority="auto" />
+          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-versement-reel-v2.webp" type="image/webp" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={156} height={280} loading="eager" decoding="async" fetchPriority="auto" />
         </picture>
       </span>
     </NewYearMenuVisibility>

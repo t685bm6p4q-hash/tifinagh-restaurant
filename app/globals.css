@@ -4842,7 +4842,7 @@ a.nav-cta:hover {
 .navbar-champagne-group i:nth-child(4), .navbar-champagne-group i:nth-child(6), .navbar-champagne-group i:nth-child(7) {
   border: 0; background: radial-gradient(circle, #fff8e2 0 30%, #f5cf76 52%, transparent 85%); box-shadow: 0 0 6px #ffe2a8, 0 0 2px #fff3cc;
 }
-body:has(.hero-champagne-flute) .navbar-champagne { display: block; inset: 0 0 -242px; }
+body:has(.hero-champagne-flute) .navbar-champagne { display: block; inset: 0 0 -190px; }
 body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne { bottom: 0; }
 body:has(.hero-champagne-flute) .navbar-champagne-group { left: 50%; right: auto; bottom: 0; width: 52px; height: 20px; transform: translateX(-50%); }
 body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --drift: -44vw; --flow-phase: .14s; --sway: -12px; }
@@ -4871,13 +4871,13 @@ body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne-group i
 @keyframes champagne-single-flow {
   0% { transform: translate(0, 0) scale(.5); opacity: 0; }
   9% { opacity: .82; }
-  45% { transform: translate(var(--sway), -150px) scale(.85); opacity: .72; }
-  65% { transform: translate(calc(var(--drift) * .06), -242px) scale(.95); opacity: .9; }
-  85% { transform: translate(calc(var(--drift) * .65), -270px) scale(1); opacity: .85; }
-  100% { transform: translate(var(--drift), -295px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
+  45% { transform: translate(var(--sway), -118px) scale(.85); opacity: .72; }
+  65% { transform: translate(calc(var(--drift) * .06), -190px) scale(.95); opacity: .9; }
+  85% { transform: translate(calc(var(--drift) * .65), -218px) scale(1); opacity: .85; }
+  100% { transform: translate(var(--drift), -243px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
 }
 @media (max-width: 880px) {
-  body:has(.hero-champagne-flute) .site-header:not(.site-header--scrolled) .navbar-champagne { bottom: -298px; }
+  body:has(.hero-champagne-flute) .site-header:not(.site-header--scrolled) .navbar-champagne { bottom: -245px; }
   body:has(.hero-champagne-flute) .navbar-champagne-group { left: 50%; }
   html[dir='rtl'] body:has(.hero-champagne-flute) .navbar-champagne-group { left: 50%; right: auto; transform: translateX(-50%); }
   body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --drift: -35vw; }
@@ -4889,10 +4889,10 @@ body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne-group i
 @keyframes champagne-single-flow-mobile {
   0% { transform: translate(0, 0) scale(.5); opacity: 0; }
   9% { opacity: .82; }
-  45% { transform: translate(var(--sway), -180px) scale(.8); opacity: .68; }
-  65% { transform: translate(calc(var(--drift) * .06), -298px) scale(.95); opacity: .9; }
-  85% { transform: translate(calc(var(--drift) * .65), -323px) scale(1); opacity: .82; }
-  100% { transform: translate(var(--drift), -350px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
+  45% { transform: translate(var(--sway), -147px) scale(.8); opacity: .68; }
+  65% { transform: translate(calc(var(--drift) * .06), -245px) scale(.95); opacity: .9; }
+  85% { transform: translate(calc(var(--drift) * .65), -270px) scale(1); opacity: .82; }
+  100% { transform: translate(var(--drift), -297px) scale(.8); opacity: var(--bubble-rest-opacity, 0); }
 }
 @media (prefers-reduced-motion: reduce) { body:has(.hero-champagne-flute) .navbar-champagne { display: none !important; } body:has(.hero-champagne-flute) .navbar-champagne-group i { animation: none; } }
 
@@ -4962,27 +4962,27 @@ body:has(.hero-champagne-flute) .site-header--scrolled .navbar-champagne-group i
 }
 
 /* Le pied s'aligne juste au-dessus du CTA, indépendamment de la langue. */
-.hero:has(.hero-champagne-flute) { --flute-width: clamp(120px, 11vw, 165px); }
+.hero:has(.hero-champagne-flute) { --flute-width: clamp(81.67px, 7.486vw, 112.3px); }
 .hero:has(.hero-champagne-flute) .hero-content { z-index: 2; }
 .hero:has(.hero-champagne-flute) .hero-content .actions { position: relative; }
 .hero-champagne-flute {
   position: absolute; inset-inline-start: 43vw; bottom: calc(100% + 10px);
   display: block; width: var(--flute-width); height: auto; opacity: .88;
   transform: translateX(-50%); pointer-events: none; z-index: -1;
-  aspect-ratio: 272 / 676; object-fit: contain;
+  aspect-ratio: 244 / 891; object-fit: contain;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 1%, #000 99%, transparent 100%);
 }
 html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 .hero-champagne-flute-still { display: block; width: 100%; height: auto; }
 .hero .hero-flute-overlay {
-  position: absolute; display: block; inset: auto; left: 27.941176%; top: 8.136095%;
-  width: 44.117647%; height: 31.804734%; margin: 0; pointer-events: none;
+  position: absolute; display: block; inset: auto; left: 7.377%; top: 16.498%;
+  width: 85.246%; height: 42.649%; margin: 0; pointer-events: none;
 }
 .hero .hero-flute-overlay img { display: block; width: 100%; height: 100%; object-fit: fill; }
 @media (prefers-reduced-motion: reduce) { .hero .hero-flute-overlay { display: none; } }
 
 @media (max-width: 880px) {
-  .hero:has(.hero-champagne-flute) { --flute-width: 120px; }
+  .hero:has(.hero-champagne-flute) { --flute-width: 81.67px; }
   .hero-champagne-flute { inset-inline-start: 50%; opacity: .78; }
 }
 
@@ -5013,34 +5013,17 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
   .menu-preview .menu-group:nth-child(4) .menu-item:nth-child(7) { grid-column: 6 / span 2; }
 }
 
-/* Photo de foie gras du restaurant dans le vide sous les plats. */
-.menu-preview .menu-main-photo { display: block; margin-top: 14px; overflow: hidden; }
+/* Carte : foie gras sous le titre, dessert dans le vide après les plats. */
+.menu-preview .menu-heading-photo { width: min(100%, 560px); margin: 0 auto 34px; }
+.menu-preview .menu-main-photo { display: block; margin: 16px 0 0; }
+.menu-preview .menu-heading-photo img, .menu-preview .menu-main-photo img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+}
 @media (max-width: 800px) {
-  .menu-preview .menu-main-photo img { display: block; width: 100%; height: clamp(94px, 27vw, 178px); object-fit: cover; object-position: center; }
+  .menu-preview .menu-heading-photo { margin-bottom: 28px; }
 }
 @media (min-width: 801px) {
-  .menu-preview .menu-group:nth-child(2) {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-  }
-  .menu-preview .menu-main-photo {
-    display: block;
-    position: relative;
-    flex: 1 1 0;
-    min-height: 0;
-    margin-top: 16px;
-    overflow: hidden;
-  }
-  .menu-preview .menu-main-photo img {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
+  .menu-preview .menu-group:nth-child(2) { align-self: stretch; display: flex; flex-direction: column; }
 }
 
 /* Lorsque le flyer est dessous, le CTA partage exactement son axe central. */
@@ -5054,5 +5037,30 @@ html[dir='rtl'] .hero-champagne-flute { transform: translateX(50%); }
 .home-photo-band img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 220; object-fit: cover; }
 @media (max-width: 800px) { .home-photo-band { width: 86vw; } .home-photo-band img { aspect-ratio: 3.5; } }
 
-/* Le cadrage dessert conserve et centre la fraise réelle, sans changer la salle. */
-.home-photo-band--dessert img { object-position: center center; }
+/* Titre festif seulement, date et prix agrandis en blanc pour rester très lisibles. */
+.hero-meal-times-event-title { color: #fff0bf; }
+@media (max-width: 880px) { .hero-meal-times-event-title { text-align: center; } }
+.hero-meal-times-event-price { color: #fff; font-size: 17px; line-height: 1.35; }
+@supports (background-clip: text) {
+  .hero-meal-times-event-title > span { background: var(--gold-edge); background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) {
+  .hero-meal-times-event-title > span { background: none; color: CanvasText; }
+  .hero-meal-times-event-price { color: CanvasText; }
+}
+
+/* Accueil : arrondis discrets, sans modifier les affiches ni les logos officiels. */
+.story-image, .menu-preview .menu-heading-photo, .menu-preview .menu-main-photo, .home-photo-band {
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+}
+.reviews .review-card { border-radius: var(--radius); }
+.reviews .google-reviews-badge { border-radius: calc(var(--radius) - 2px); }
+/* Les étoiles d'avis sont notre UI : même métal que les liserés du site. */
+.reviews .review-card .stars { color: #fff0bf; }
+@supports (background-clip: text) {
+  .reviews .review-card .stars { background: var(--gold-edge); background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) {
+  .reviews .review-card .stars { background: none; color: CanvasText; }
+}

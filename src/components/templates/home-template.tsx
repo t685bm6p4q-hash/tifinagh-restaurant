@@ -177,6 +177,9 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             title={dictionary.home.menuTitle}
             text={dictionary.home.menuText}
           />
+          <figure className="menu-heading-photo">
+            <img src="/images/tifinagh-foie-gras-carte.webp" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
+          </figure>
           <div className="menu-columns">
             {menu.map((section, index) => (
               <div className="menu-group" key={section.title}>
@@ -193,20 +196,16 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
                   ))}
                 </div>
                 {index === 1 && (
-                  <picture className="menu-main-photo">
-                    <img src="/images/tifinagh-foie-gras-carte.webp" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
-                  </picture>
+                  <figure className="menu-main-photo">
+                    <img src="/images/tifinagh-bandeau-panna-retouche-mobile-v1.webp" width={840} height={336}
+                      alt={locale === 'fr' ? 'Panna cotta aux fruits rouges au Tifinagh' : 'Tifinagh red berry panna cotta'} loading="lazy" decoding="async" />
+                  </figure>
                 )}
               </div>
             ))}
           </div>
           <HomeMenuChoices copy={dictionary.home} locale={locale} variant="section" />
         </section>
-
-        <figure className="home-photo-band home-photo-band--dessert">
-          <img src="/images/tifinagh-bandeau-panna-centre.webp" width={1000} height={330}
-            alt={locale === 'fr' ? 'Panna cotta aux fruits rouges au Tifinagh' : 'Tifinagh red berry panna cotta'} loading="lazy" decoding="async" />
-        </figure>
 
         {/* ── Avis clients ──────────────────────────────── */}
         <ReviewsSection reviews={reviews} />

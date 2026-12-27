@@ -33,9 +33,11 @@ export function HomeMealTimesHighlight({
   return (
     <NewYearMenuVisibility initialActive={isNewYearMenuActive()} fallback={daily}>
       <div className="hero-meal-times" lang={eventLocale} dir="ltr" aria-label={event.title}>
-        <p className="hero-meal-times-title">{event.title}</p>
+        <p className="hero-meal-times-title hero-meal-times-event-title">
+          <span>{event.title}</span>
+        </p>
         <ul className="hero-meal-times-list">
-          <li className="hero-meal-times-item"><strong>{event.date} · {event.price}</strong></li>
+          <li className="hero-meal-times-item"><strong className="hero-meal-times-event-price">{event.date} · {event.price}</strong></li>
           <li className="hero-meal-times-item">{event.drinks}</li>
         </ul>
         <a className="hero-meal-times-link" href="#menu-reveillon">{event.discover}</a>
