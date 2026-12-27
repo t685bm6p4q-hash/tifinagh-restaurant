@@ -116,11 +116,11 @@ export function HeaderShell({
       {initialNewYearActive && (
         <NewYearMenuVisibility initialActive={initialNewYearActive}>
           <span className="navbar-champagne" aria-hidden="true">
-            <span className="navbar-champagne-group"><i /><i /><i /></span>
-            <span className="navbar-champagne-group"><i /><i /><i /></span>
-            <span className="navbar-champagne-group"><i /><i /><i /></span>
-            <span className="navbar-champagne-group"><i /><i /><i /></span>
-            <span className="navbar-champagne-group"><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /><i /><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /><i /><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /><i /><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /><i /><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /><i /><i /><i /><i /></span>
           </span>
         </NewYearMenuVisibility>
       )}

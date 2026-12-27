@@ -4833,22 +4833,23 @@ html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8p
   .main-nav a.nav-new-year:not(.nav-menu-jour) { font-size: inherit; min-height: 38px; }
 }
 
-/* Champagne dans la barre entière : décor derrière les contrôles, aucune interception. */
+/* Champagne : les bulles émergent du haut de la photo puis remontent vers le chrome. */
 .navbar-champagne {
   position: absolute;
-  inset: 0;
+  inset: 0 0 -32px;
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
 }
+.site-header--scrolled .navbar-champagne { bottom: 0; }
 .navbar-champagne-group {
   position: absolute;
   bottom: 4px;
-  width: 26px;
-  height: 54px;
+  width: 42px;
+  height: 75px;
   transform: translateX(-50%);
 }
-.navbar-champagne-group:nth-child(1) { left: 2%; }
+.navbar-champagne-group:nth-child(1) { left: 3.8%; }
 .navbar-champagne-group:nth-child(2) { left: 21%; }
 .navbar-champagne-group:nth-child(3) { left: 50%; }
 .navbar-champagne-group:nth-child(4) { left: 77%; }
@@ -4857,33 +4858,41 @@ html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8p
   position: absolute;
   display: block;
   border-radius: 50%;
-  border: 1px solid #e8c56a;
-  border-top-color: #fff3cc;
-  background: radial-gradient(circle at 30% 25%, #fff8dfbb, transparent 30%);
-  box-shadow: 0 0 6px #f1cf7866, inset 0 0 3px #f1cf7855;
+  border: 1px solid #f0d384;
+  border-top-color: #fff8df;
+  background: radial-gradient(circle at 30% 25%, #fff8dfdb, transparent 34%);
+  box-shadow: 0 0 7px #f1cf7899, inset 0 0 4px #f1cf7877;
   opacity: .8;
-  animation: navbar-champagne-rise 3.8s ease-out 1 both;
+  animation: navbar-champagne-rise 1.7s cubic-bezier(.2,.6,.35,1) 2 both;
 }
-.navbar-champagne-group i:nth-child(1) { width: 9px; height: 9px; left: 3px; bottom: 4px; }
-.navbar-champagne-group i:nth-child(2) { width: 5px; height: 5px; left: 17px; bottom: 21px; animation-delay: .2s; }
-.navbar-champagne-group i:nth-child(3) { width: 12px; height: 12px; left: 9px; bottom: 35px; animation-delay: .4s; }
+.navbar-champagne-group i:nth-child(1) { width: 9px; height: 9px; left: 3px; bottom: 4px; animation-duration: 1.6s; }
+.navbar-champagne-group i:nth-child(2) { width: 5px; height: 5px; left: 29px; bottom: 21px; animation-duration: 1.35s; animation-delay: .2s; }
+.navbar-champagne-group i:nth-child(3) { width: 13px; height: 13px; left: 13px; bottom: 45px; animation-duration: 1.9s; animation-delay: .1s; }
+.navbar-champagne-group i:nth-child(4) { width: 3px; height: 3px; left: 19px; bottom: 9px; animation-duration: 1.3s; animation-delay: .35s; }
+.navbar-champagne-group i:nth-child(5) { width: 7px; height: 7px; left: 2px; bottom: 32px; animation-duration: 1.55s; animation-delay: .45s; }
+.navbar-champagne-group i:nth-child(6) { width: 4px; height: 4px; left: 30px; bottom: 58px; animation-duration: 1.4s; animation-delay: .12s; }
+.navbar-champagne-group i:nth-child(7) { width: 2px; height: 2px; left: 8px; bottom: 60px; animation-duration: 1.65s; animation-delay: .3s; }
+.navbar-champagne-group i:nth-child(4),
+.navbar-champagne-group i:nth-child(6),
+.navbar-champagne-group i:nth-child(7) {
+  border: 0;
+  background: radial-gradient(circle, #fff8e2 0 30%, #f5cf76 52%, transparent 85%);
+  box-shadow: 0 0 6px #ffe2a8, 0 0 2px #fff3cc;
+}
 @keyframes navbar-champagne-rise {
-  0% { transform: translateY(13px); opacity: .25; }
-  65% { opacity: .95; }
-  100% { transform: translateY(-13px); opacity: .8; }
+  0% { transform: translate(0,18px); opacity: 0; }
+  20% { opacity: .65; }
+  48% { opacity: 1; }
+  70% { opacity: .82; }
+  100% { transform: translate(2px,-22px); opacity: .52; }
 }
-@media (max-width: 1380px) {
-  .navbar-champagne-group:nth-child(1) { left: 2%; }
-  .navbar-champagne-group:nth-child(2) { left: 43%; }
-  .navbar-champagne-group:nth-child(5) { left: 98%; }
-  .navbar-champagne-group:nth-child(3), .navbar-champagne-group:nth-child(4) { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .navbar-champagne-group i { animation: none; } }
-
-/* Sur les zones de navigation, les bulles restent dans la marge inférieure. */
+/* Dans la zone des libellés, seuls des petits éclats remontent par la marge basse. */
 .navbar-champagne-group:nth-child(2),
 .navbar-champagne-group:nth-child(3),
-.navbar-champagne-group:nth-child(4) { bottom: 0; height: 23px; }
+.navbar-champagne-group:nth-child(4) { bottom: 32px; height: 23px; width: 46px; }
+.site-header--scrolled .navbar-champagne-group:nth-child(2),
+.site-header--scrolled .navbar-champagne-group:nth-child(3),
+.site-header--scrolled .navbar-champagne-group:nth-child(4) { bottom: 0; }
 .navbar-champagne-group:nth-child(2) i,
 .navbar-champagne-group:nth-child(3) i,
 .navbar-champagne-group:nth-child(4) i { animation-name: navbar-champagne-rise-low; }
@@ -4892,19 +4901,41 @@ html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8p
 .navbar-champagne-group:nth-child(4) i:nth-child(1) { width: 7px; height: 7px; bottom: 2px; left: 1px; }
 .navbar-champagne-group:nth-child(2) i:nth-child(2),
 .navbar-champagne-group:nth-child(3) i:nth-child(2),
-.navbar-champagne-group:nth-child(4) i:nth-child(2) { width: 4px; height: 4px; bottom: 6px; left: 19px; }
+.navbar-champagne-group:nth-child(4) i:nth-child(2) { width: 4px; height: 4px; bottom: 6px; left: 32px; }
 .navbar-champagne-group:nth-child(2) i:nth-child(3),
 .navbar-champagne-group:nth-child(3) i:nth-child(3),
-.navbar-champagne-group:nth-child(4) i:nth-child(3) { width: 9px; height: 9px; bottom: 11px; left: 9px; }
+.navbar-champagne-group:nth-child(4) i:nth-child(3) { width: 9px; height: 9px; bottom: 11px; left: 14px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(4),
+.navbar-champagne-group:nth-child(3) i:nth-child(4),
+.navbar-champagne-group:nth-child(4) i:nth-child(4) { bottom: 1px; left: 25px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(5),
+.navbar-champagne-group:nth-child(3) i:nth-child(5),
+.navbar-champagne-group:nth-child(4) i:nth-child(5) { width: 5px; height: 5px; bottom: 13px; left: 40px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(6),
+.navbar-champagne-group:nth-child(3) i:nth-child(6),
+.navbar-champagne-group:nth-child(4) i:nth-child(6) { bottom: 3px; left: 41px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(7),
+.navbar-champagne-group:nth-child(3) i:nth-child(7),
+.navbar-champagne-group:nth-child(4) i:nth-child(7) { bottom: 16px; left: 6px; }
 @keyframes navbar-champagne-rise-low {
-  0% { transform: translateY(7px); opacity: .25; }
-  65% { opacity: .95; }
-  100% { transform: translateY(-3px); opacity: .85; }
+  0% { transform: translate(0,16px); opacity: 0; }
+  20% { opacity: .65; }
+  48% { opacity: 1; }
+  70% { opacity: .78; }
+  100% { transform: translate(1px,-5px); opacity: .55; }
+}
+@media (max-width: 1380px) {
+  .navbar-champagne-group:nth-child(1) { left: 63px; }
+  html[dir='rtl'] .navbar-champagne-group:nth-child(1) { left: auto; right: 63px; transform: translateX(50%); }
+  .navbar-champagne-group:nth-child(2) { left: 43%; width: 32px; }
+  .navbar-champagne-group:nth-child(5) { left: 98%; }
+  .navbar-champagne-group:nth-child(3), .navbar-champagne-group:nth-child(4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .navbar-champagne-group i,
   .navbar-champagne-group:nth-child(2) i,
   .navbar-champagne-group:nth-child(3) i,
-  .navbar-champagne-group:nth-child(4) i { animation-name: none; }
+  .navbar-champagne-group:nth-child(4) i { animation: none; }
 }
 
 /* Mobile : même liseré métallique champagne en état fermé et ouvert. */
@@ -4970,4 +5001,69 @@ html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8p
     border-color: transparent !important;
     background: var(--gold-fill-cta) padding-box, var(--gold-edge) border-box !important;
   }
+}
+
+/* Vraie flûte détourée, derrière le titre uniquement le temps du réveillon. */
+.hero-champagne-flute {
+  position: absolute;
+  inset-inline-start: clamp(32px, 15vw, 240px);
+  top: 0;
+  display: block;
+  width: clamp(120px, 14vw, 208px);
+  height: auto;
+  opacity: .25;
+  pointer-events: none;
+  z-index: 1;
+  aspect-ratio: 272 / 676;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+}
+.hero:has(.hero-champagne-flute) .hero-content { z-index: 2; }
+@media (max-width: 700px) {
+  .hero-champagne-flute { inset-inline-start: 52%; top: 0; width: 105px; opacity: .20; }
+}
+
+/* Sur le pouce : centre le titre et la dernière rangée sur grand écran. */
+@media (min-width: 801px) {
+  .menu-preview .menu-group:nth-child(4) h3 { text-align: center; }
+}
+@media (min-width: 1200px) {
+  .menu-preview .menu-group:nth-child(4) .menu-group-items { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .menu-preview .menu-group:nth-child(4) .menu-item { grid-column: span 2; }
+  .menu-preview .menu-group:nth-child(4) .menu-item:nth-child(5) { grid-column: 2 / span 2; }
+  .menu-preview .menu-group:nth-child(4) .menu-item:nth-child(6) { grid-column: 4 / span 2; }
+  .menu-preview .menu-group:nth-child(4) .menu-item:nth-child(7) { grid-column: 6 / span 2; }
+}
+
+/* Photo de foie gras du restaurant dans le vide sous les plats. */
+.menu-preview .menu-main-photo { display: none; }
+@media (min-width: 801px) {
+  .menu-preview .menu-group:nth-child(2) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-preview .menu-main-photo {
+    display: block;
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .menu-preview .menu-main-photo img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Lorsque le flyer est dessous, le CTA partage exactement son axe central. */
+@media (max-width: 880px) {
+  .hero:has(.hero-new-year) .hero-content { width: 100%; max-width: none; }
+  .hero:has(.hero-new-year) .hero-content .actions { justify-content: center; }
 }

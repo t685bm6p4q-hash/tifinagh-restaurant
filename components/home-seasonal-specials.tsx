@@ -10,6 +10,7 @@ export function HomeNewYearHero({ locale }: { locale: Locale }) {
   const event = seasonalEvents[contentLocale].newYear
   return (
     <NewYearMenuVisibility initialActive={isNewYearMenuActive()}>
+      <Image unoptimized className="hero-champagne-flute" src="/images/events/tifinagh-flute-reelle-static-v1.webp" alt="" aria-hidden="true" width={272} height={676} loading="lazy" decoding="async" fetchPriority="low" />
       <aside lang={contentLocale} dir="ltr" className="hero-new-year" aria-label={`${event.title} · ${event.date} · ${event.price}`}>
         <span className="hero-new-year-photo-bubbles" aria-hidden="true"><i /><i /><i /><i /><i /></span>
         <a className="hero-new-year-link" href="#menu-reveillon">

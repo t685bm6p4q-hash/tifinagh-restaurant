@@ -30,6 +30,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
   const menu = localizeMenu(dictionary)
   const reviews = localizeTestimonials(dictionary)
 
+
   return (
     <>
       <Header initialNewYearActive={isNewYearMenuActive()} />
@@ -176,7 +177,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             text={dictionary.home.menuText}
           />
           <div className="menu-columns">
-            {menu.map((section) => (
+            {menu.map((section, index) => (
               <div className="menu-group" key={section.title}>
                 <h3>{section.title}</h3>
                 <div className="menu-group-items">
@@ -190,6 +191,12 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
                     </div>
                   ))}
                 </div>
+                {index === 1 && (
+                  <picture className="menu-main-photo">
+                    <source media="(min-width: 801px)" srcSet="/images/tifinagh-foie-gras-carte.webp" />
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
+                  </picture>
+                )}
               </div>
             ))}
           </div>
