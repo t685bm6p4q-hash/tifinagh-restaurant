@@ -94,6 +94,18 @@ body {
   text-decoration: none;
 }
 
+/* RTL : masquer visuellement sans créer de débordement à gauche. */
+html[dir='rtl'] .skip-link:not(:focus) {
+  left: 16px;
+  top: 16px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip-link:focus {
   left: 16px;
   top: 16px;
@@ -4621,15 +4633,151 @@ a.nav-cta:hover {
 .menu-lang-switch__label:not(.menu-lang-switch__label--on) { opacity: 1; }
 .menu-lang-switch__label:focus-visible { outline: 2px solid #fff3d3; outline-offset: -3px; }
 
-/* Onglet éphémère, retiré en même temps que le menu du réveillon. */
+/* Nouvel An : dernier onglet du menu, or clair et bulles décoratives. */
 .main-nav a.nav-new-year:not(.nav-menu-jour) {
-  color: #e8c56a;
-  border: 1px solid transparent;
-  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-edge) border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 9px;
+  color: #fff1bd;
+  border: 2px solid transparent;
+  background: linear-gradient(150deg, #30281a, #181a17) padding-box, var(--gold-edge) border-box;
   border-radius: 6px;
+  box-shadow: inset 0 1px 5px #ffe6a530, 0 0 12px #e8c56a30;
   white-space: nowrap;
+  font-size: clamp(10px, .75vw, 12px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  overflow: hidden;
+  isolation: isolate;
 }
-.main-nav a.nav-new-year:not(.nav-menu-jour):hover, .main-nav a.nav-new-year:not(.nav-menu-jour):focus-visible {
-  color: #fff0ae;
+.main-nav a.nav-new-year:not(.nav-menu-jour)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, #fff2c64d 50%, transparent 70%);
+  transform: translateX(-100%);
+  pointer-events: none;
+  z-index: -1;
+  animation: new-year-sheen 4s ease-in-out 1 both;
+}
+.nav-new-year-label { position: relative; z-index: 1; }
+.nav-new-year-bubbles { position: relative; height: 20px; width: 15px; flex: 0 0 15px; }
+.nav-new-year-bubbles i {
+  position: absolute;
+  display: block;
+  border: 1px solid #fff2bd;
+  border-radius: 50%;
+  box-shadow: 0 0 3px #f4cb68;
+  pointer-events: none;
+  animation: new-year-bubbles 3.8s ease-in-out 1 both;
+}
+.nav-new-year-bubbles i:nth-child(1) { width: 6px; height: 6px; left: 2px; bottom: 1px; }
+.nav-new-year-bubbles i:nth-child(2) { width: 4px; height: 4px; left: 9px; bottom: 8px; animation-delay: .2s; }
+.nav-new-year-bubbles i:nth-child(3) { width: 3px; height: 3px; left: 4px; bottom: 15px; animation-delay: .4s; }
+@keyframes new-year-sheen {
+  0%, 12% { transform: translateX(-100%); }
+  75%, 100% { transform: translateX(100%); }
+}
+@keyframes new-year-bubbles {
+  0% { transform: translateY(3px); opacity: .45; }
+  60% { transform: translateY(-4px); opacity: 1; }
+  100% { transform: translateY(-6px); opacity: .85; }
+}
+.main-nav a.nav-new-year:not(.nav-menu-jour):hover,
+.main-nav a.nav-new-year:not(.nav-menu-jour):focus-visible {
+  color: #fff9e6;
+  box-shadow: inset 0 1px 5px #ffe6a540, 0 0 15px #e8c56a55;
+}
+.main-nav a.nav-new-year:not(.nav-menu-jour):focus-visible { outline: 2px solid #fff1bd; outline-offset: 3px; }
+@media (max-width: 1380px) {
+  .main-nav a.nav-new-year:not(.nav-menu-jour) {
+    justify-content: space-between;
+    font-size: clamp(18px, 3.8vw, 23px);
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-bottom: 2px solid transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a.nav-new-year:not(.nav-menu-jour)::before, .nav-new-year-bubbles i {
+    animation: none;
+  }
 }
 #menu-reveillon { scroll-margin-top: 110px; }
+
+/* Deux axes indépendants : langue du document, puis type de menu. */
+.menu-viewer-switches { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.menu-viewer-switches .menu-lang-toggle { margin: 0; }
+.menu-type-switch {
+  display: inline-flex; gap: 3px; padding: 3px; border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-edge) border-box;
+}
+.menu-type-switch button {
+  appearance: none; border: 2px solid transparent; border-radius: 999px;
+  color: #e6e1d5; background: transparent; padding: 8px 12px;
+  font-size: 15px; font-weight: 650; min-height: 44px; cursor: pointer;
+}
+.menu-type-switch button[aria-pressed='true'] {
+  color: #fff3d3;
+  background: linear-gradient(180deg, #702b36, #541e2c) padding-box, var(--gold-edge) border-box;
+}
+.menu-type-switch button:focus-visible { outline: 2px solid #fff3d3; outline-offset: -3px; }
+.menu-jour-page:has(.menu-type-switch button:last-child[aria-pressed='true']) .menu-jour-updated-at,
+.menu-jour-page:has(.menu-type-switch button:last-child[aria-pressed='true']) .menu-jour-intro-fallback { display: none; }
+.seasonal-new-year-poster { display: block; width: min(100%, 340px); margin: 24px auto; }
+.seasonal-new-year-poster img { display: block; width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 700px) {
+  .menu-viewer-switches { gap: 8px; }
+  .menu-type-switch button { font-size: 13px; padding-inline: 8px; }
+  .menu-pdf-section .seasonal-new-year.section { padding-inline: 0; }
+}
+@media (max-width: 360px) {
+  .site-header .brand { gap: 4px; }
+  .site-header .brand-logo { width: 48px; height: 48px; }
+  .site-header .brand > span { font-size: 12px; letter-spacing: .07em; left: 0; }
+  .site-header .header-tools { gap: 5px; }
+}
+
+/* Liseré fin champagne : le logo et les dimensions restent inchangés. */
+.site-header .brand-logo {
+  box-shadow: 0 0 0 1px #fff1bd, 0 0 0 2px #ac7d34, 0 0 10px #e8c56a30;
+}
+
+/* Quelques bulles champagne sur la photo, à côté de l'affiche, pas sur les textes. */
+.hero-new-year-photo-bubbles {
+  position: absolute;
+  top: 12%;
+  bottom: 8%;
+  right: calc(100% + 8px);
+  width: clamp(20px, 3vw, 42px);
+  pointer-events: none;
+}
+html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8px); }
+.hero-new-year-photo-bubbles i {
+  position: absolute;
+  display: block;
+  border: 1px solid #e6c46e;
+  border-top-color: #fff3c4;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff5d58c 0%, transparent 28%);
+  box-shadow: inset 0 0 3px #f0d38440, 0 0 4px #ffe2a360;
+  opacity: .68;
+  animation: hero-champagne-rise 4s ease-out 1 both;
+}
+.hero-new-year-photo-bubbles i:nth-child(1) { width: 10px; height: 10px; left: 18%; bottom: 8%; }
+.hero-new-year-photo-bubbles i:nth-child(2) { width: 6px; height: 6px; left: 66%; bottom: 25%; animation-delay: .2s; }
+.hero-new-year-photo-bubbles i:nth-child(3) { width: 13px; height: 13px; left: 5%; bottom: 42%; animation-delay: .35s; }
+.hero-new-year-photo-bubbles i:nth-child(4) { width: 7px; height: 7px; left: 57%; bottom: 61%; animation-delay: .45s; }
+.hero-new-year-photo-bubbles i:nth-child(5) { width: 5px; height: 5px; left: 25%; bottom: 82%; animation-delay: .6s; }
+@keyframes hero-champagne-rise {
+  0% { transform: translateY(8px); opacity: .25; }
+  65% { opacity: .75; }
+  100% { transform: translateY(-14px); opacity: .6; }
+}
+@media (min-width: 1200px) { .hero-new-year-photo-bubbles { width: 76px; right: calc(100% + 10px); } html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-new-year-photo-bubbles i { animation: none; } }

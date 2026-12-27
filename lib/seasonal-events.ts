@@ -7,8 +7,8 @@ export function isNewYearMenuActive(now: number = Date.now()): boolean {
   return now < NEW_YEAR_MENU_END
 }
 
-export function supportsSeasonalEvents(locale: Locale): locale is 'fr' | 'en' {
-  return locale === 'fr' || locale === 'en'
+export function seasonalLocale(locale: Locale): 'fr' | 'en' {
+  return locale === 'fr' ? 'fr' : 'en'
 }
 
 export const seasonalEvents = {
@@ -37,11 +37,11 @@ export const seasonalEvents = {
       ],
     },
     bourguignon: {
-      eyebrow: 'Nouveau rendez-vous gourmand', title: 'Les mardis, c’est bourguignon !',
-      intro: 'Chaque mardi, retrouvez un grand classique du bistrot français au Tifinagh, à Montmartre, entre Pigalle et la Place de Clichy.',
+      eyebrow: 'Nouveau rendez-vous gourmand', title: 'Les mercredis, c’est bourguignon !',
+      intro: 'Chaque mercredi, retrouvez un grand classique du bistrot français au Tifinagh, à Montmartre, entre Pigalle et la Place de Clichy.',
       dishes: ['Le bourguignon de légumes façon Tifinagh, en version végétarienne.', 'Le bœuf bourguignon traditionnel.'],
       location: 'Rendez-vous au 17 avenue Rachel, Paris 18, à deux pas du Moulin Rouge.',
-      poster: '/images/events/bourguignon-fr-mardi.webp', posterLabel: 'Agrandir l’affiche des mardis bourguignon', book: 'Réserver une table',
+      poster: '/images/events/bourguignon-fr-mercredi.webp', posterLabel: 'Agrandir l’affiche des mercredis bourguignon', book: 'Réserver une table',
     },
   },
   en: {
@@ -69,11 +69,11 @@ export const seasonalEvents = {
       ],
     },
     bourguignon: {
-      eyebrow: 'A new weekly favourite', title: 'Tuesdays are bourguignon day!',
-      intro: 'Every Tuesday, enjoy a French bistro classic at Le Tifinagh in Montmartre, between Pigalle and Place de Clichy.',
+      eyebrow: 'A new weekly favourite', title: 'Wednesdays are bourguignon day!',
+      intro: 'Every Wednesday, enjoy a French bistro classic at Le Tifinagh in Montmartre, between Pigalle and Place de Clichy.',
       dishes: ['Le Tifinagh’s vegetarian vegetable bourguignon.', 'Traditional beef bourguignon.'],
       location: 'Find us at 17 avenue Rachel, Paris 18, a short walk from the Moulin Rouge.',
-      poster: '/images/events/bourguignon-en-tuesday.webp', posterLabel: 'Enlarge the Tuesday bourguignon poster', book: 'Book a table',
+      poster: '/images/events/bourguignon-en-wednesday.webp', posterLabel: 'Enlarge the Wednesday bourguignon poster', book: 'Book a table',
     },
   },
 } as const

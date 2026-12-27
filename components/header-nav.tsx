@@ -11,7 +11,7 @@ import { defaultLocale, type Locale } from '@/lib/i18n/config'
 import { fr } from '@/lib/i18n/fr'
 import { localeHref, stripLocalePrefix } from '@/lib/i18n/locale-path'
 import { NewYearMenuVisibility } from '@/components/new-year-menu-visibility'
-import { supportsSeasonalEvents } from '@/lib/seasonal-events'
+import { seasonalLocale } from '@/lib/seasonal-events'
 import type { Dictionary } from '@/lib/i18n/types'
 
 function CalendarDaysIcon() {
@@ -57,17 +57,6 @@ function HeaderNav({
   const { pathname } = stripLocalePrefix(usePathname() ?? '/')
   return (
     <nav id="main-nav" className="main-nav" aria-label={dictionary.nav.ariaMain}>
-      {initialNewYearActive && supportsSeasonalEvents(locale) && (
-        <NewYearMenuVisibility initialActive={initialNewYearActive}>
-          <a className="nav-new-year" href="#menu-reveillon" onClick={() => {
-            const toggle = document.getElementById(NAV_TOGGLE_ID) as HTMLInputElement | null
-            if (toggle?.checked) {
-              toggle.checked = false
-              toggle.dispatchEvent(new Event('change', { bubbles: true }))
-            }
-          }}>{locale === 'fr' ? 'Nouvel An' : "New Year's Eve"}</a>
-        </NewYearMenuVisibility>
-      )}
       {navItems.map((item) => {
         const active = isNavActive(pathname, item.href)
         const className = [
@@ -93,6 +82,20 @@ function HeaderNav({
           </Link>
         )
       })}
+      {initialNewYearActive && (
+        <NewYearMenuVisibility initialActive={initialNewYearActive}>
+          <a className="nav-new-year" lang={seasonalLocale(locale)} dir="ltr" href="#menu-reveillon" onClick={() => {
+            const toggle = document.getElementById(NAV_TOGGLE_ID) as HTMLInputElement | null
+            if (toggle?.checked) {
+              toggle.checked = false
+              toggle.dispatchEvent(new Event('change', { bubbles: true }))
+            }
+          }}>
+            <span className="nav-new-year-label">{locale === 'fr' ? 'Nouvel An' : "New Year's Eve"}</span>
+            <span className="nav-new-year-bubbles" aria-hidden="true"><i /><i /><i /></span>
+          </a>
+        </NewYearMenuVisibility>
+      )}
     </nav>
   )
 }

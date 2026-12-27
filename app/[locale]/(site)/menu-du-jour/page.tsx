@@ -57,8 +57,7 @@ export default async function MenuDuJour({ params }: LocalePageParams) {
         />
 
         <section className="section menu-pdf-section" aria-label={d.introTitle}>
-          <MenuPdfViewer locale={locale} />
-          <MenuDayServicePricing copy={d} />
+          <MenuPdfViewer locale={locale} dailyExtras={<MenuDayServicePricing copy={d} />} />
         </section>
 
         <section className="section menu-jour-info">

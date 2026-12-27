@@ -22,7 +22,11 @@ function subscribeToExpiry(notify: () => void) {
 
 /** Le HTML ISR contient la date réelle au rendu ; le client retire à 02h00 heure de Paris
  * même lorsque le HTML mis en cache jusqu'à la régénération est encore présent. */
+export function useNewYearActive(initialActive: boolean) {
+  return useSyncExternalStore(subscribeToExpiry, isNewYearMenuActive, () => initialActive)
+}
+
 export function NewYearMenuVisibility({ initialActive, children }: { initialActive: boolean; children: ReactNode }) {
-  const active = useSyncExternalStore(subscribeToExpiry, isNewYearMenuActive, () => initialActive)
+  const active = useNewYearActive(initialActive)
   return active ? children : null
 }

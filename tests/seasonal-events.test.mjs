@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { isNewYearMenuActive, NEW_YEAR_MENU_END, seasonalEvents, supportsSeasonalEvents } from '../lib/seasonal-events.ts'
+import { isNewYearMenuActive, NEW_YEAR_MENU_END, seasonalEvents, seasonalLocale } from '../lib/seasonal-events.ts'
 
 describe('seasonal home promotions', () => {
   it('retire le réveillon exactement à 02h00 heure de Paris', () => {
@@ -9,19 +9,22 @@ describe('seasonal home promotions', () => {
     assert.equal(isNewYearMenuActive(NEW_YEAR_MENU_END), false)
     assert.equal(isNewYearMenuActive(NEW_YEAR_MENU_END + 1), false)
   })
-  it('ne modifie pas les 11 langues sans affiche validée', () => {
-    assert.equal(supportsSeasonalEvents('fr'), true)
-    assert.equal(supportsSeasonalEvents('en'), true)
-    for (const locale of ['es','it','zh','de','pt','ru','sv','ja','ko','ar','zgh']) assert.equal(supportsSeasonalEvents(locale), false)
+  it('affiche le français uniquement en FR, l’anglais dans les 12 autres locales', () => {
+    assert.equal(seasonalLocale('fr'), 'fr')
+    for (const locale of ['en','es','it','zh','de','pt','ru','sv','ja','ko','ar','zgh']) assert.equal(seasonalLocale(locale), 'en')
   })
-  it('synchronise prix, neuf choix par langue et rendez-vous du mardi', () => {
+  it('synchronise prix, neuf choix par langue et rendez-vous du mercredi', () => {
     const fr=seasonalEvents.fr, en=seasonalEvents.en
     assert.match(fr.newYear.price,/65/)
     assert.match(en.newYear.price,/65/)
     assert.equal(fr.newYear.courses.flatMap(c=>c.items).length,9)
     assert.equal(en.newYear.courses.flatMap(c=>c.items).length,9)
-    assert.match(fr.bourguignon.title,/mardis/)
-    assert.match(en.bourguignon.title,/Tuesdays/)
+    assert.match(fr.bourguignon.title,/mercredis/)
+    assert.match(en.bourguignon.title,/Wednesdays/)
+    assert.match(fr.bourguignon.intro,/Chaque mercredi/)
+    assert.match(en.bourguignon.intro,/Every Wednesday/)
+    assert.match(fr.bourguignon.poster,/mercredi/)
+    assert.match(en.bourguignon.poster,/wednesday/)
     assert.match(fr.bourguignon.dishes[0],/végétarienne/)
     assert.match(en.bourguignon.dishes[0],/vegetarian/)
   })

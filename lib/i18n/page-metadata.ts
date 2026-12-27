@@ -52,6 +52,7 @@ function buildSocialMetadata(
   canonical: string,
   documentTitle: string,
   imageAlt: string,
+  image: { url: string; width: number; height: number; type?: string } = restaurant.ogImage,
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
   return {
     openGraph: {
@@ -61,13 +62,13 @@ function buildSocialMetadata(
       siteName: restaurant.name,
       title: documentTitle,
       description: page.description,
-      images: [{ ...restaurant.ogImage, alt: imageAlt }],
+      images: [{ ...image, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: documentTitle,
       description: page.description,
-      images: [restaurant.ogImage.url],
+      images: [image.url],
     },
   }
 }
@@ -134,6 +135,14 @@ export function buildPageMetadata(
   const description = options?.description ?? page.description
   const canonical = new URL(localeHref(seoPagePaths[pageId], locale), siteUrl).href
   const documentTitle = formatDocumentTitle(dictionary, pageId)
+  const homeTerrace = pageId === 'home' && (locale === 'fr' || locale === 'en')
+  // Photo réellement visible en fond du hero (pas d'affiche événementielle).
+  const socialImage = homeTerrace
+    ? { url: new URL('/images/tifinagh-terrasse-og-v1.jpg', siteUrl).href, width: 960, height: 640, type: 'image/jpeg' }
+    : restaurant.ogImage
+  const socialAlt = homeTerrace
+    ? (locale === 'fr' ? 'Terrasse du bistrot Tifinagh à Montmartre' : 'Terrace of Tifinagh bistro in Montmartre')
+    : dictionary.seo.site.ogImageAlt
 
   return {
     title: pageId === 'home' ? { absolute: page.title } : page.title,
@@ -147,7 +156,8 @@ export function buildPageMetadata(
       { ...page, description },
       canonical,
       documentTitle,
-      dictionary.seo.site.ogImageAlt,
+      socialAlt,
+      socialImage,
     ),
     ...extra,
   }
