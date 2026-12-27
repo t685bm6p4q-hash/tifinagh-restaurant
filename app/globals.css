@@ -4781,3 +4781,193 @@ html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 8p
 }
 @media (min-width: 1200px) { .hero-new-year-photo-bubbles { width: 76px; right: calc(100% + 10px); } html[dir='rtl'] .hero-new-year-photo-bubbles { right: auto; left: calc(100% + 10px); } }
 @media (prefers-reduced-motion: reduce) { .hero-new-year-photo-bubbles i { animation: none; } }
+
+/* Accueil carte : entrées et desserts se suivent, sans les grandes rangées vides. */
+.menu-preview .menu-columns {
+  max-width: 1120px;
+  grid-template-areas: "starters mains" "desserts mains" "quick quick";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 30px clamp(28px, 5vw, 68px);
+}
+.menu-preview .menu-group:nth-child(1) { grid-area: starters; }
+.menu-preview .menu-group:nth-child(2) { grid-area: mains; }
+.menu-preview .menu-group:nth-child(3) { grid-area: desserts; }
+.menu-preview .menu-group:nth-child(4) { grid-area: quick; }
+.menu-preview .menu-item { padding-block: 14px; gap: 12px; }
+.menu-preview .menu-item span { font-size: 13px; }
+.menu-preview .menu-item span:empty { display: none; }
+.menu-preview .menu-group:nth-child(4) .menu-group-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.menu-preview .menu-group:nth-child(4) .menu-item { min-width: 0; align-items: start; }
+.menu-preview .menu-group:nth-child(4) .menu-item > div { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1200px) {
+  .menu-preview .menu-group:nth-child(4) .menu-group-items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 25px; }
+}
+@media (max-width: 800px) {
+  .menu-preview .menu-columns {
+    grid-template-columns: 1fr;
+    grid-template-areas: "starters" "mains" "desserts" "quick";
+    gap: 28px;
+  }
+  .menu-preview .menu-group:nth-child(4) .menu-group-items { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Navigation : caractères plus présents et cibles plus confortables au bureau. */
+@media (min-width: 1381px) {
+  .site-header { padding-inline: max(20px, 4vw); }
+  .main-nav {
+    font-size: clamp(11.5px, .84vw, 13px);
+    gap: clamp(6px, .65vw, 12px);
+    letter-spacing: .035em;
+    margin-inline: 8px;
+  }
+  .main-nav a:not(.nav-menu-jour):not(.nav-new-year) {
+    font-weight: 550;
+    padding-block: 12px;
+  }
+  .main-nav a.nav-menu-jour { font-size: inherit; padding: 7px 9px; }
+  .main-nav a.nav-new-year:not(.nav-menu-jour) { font-size: inherit; min-height: 38px; }
+}
+
+/* Champagne dans la barre entière : décor derrière les contrôles, aucune interception. */
+.navbar-champagne {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.navbar-champagne-group {
+  position: absolute;
+  bottom: 4px;
+  width: 26px;
+  height: 54px;
+  transform: translateX(-50%);
+}
+.navbar-champagne-group:nth-child(1) { left: 2%; }
+.navbar-champagne-group:nth-child(2) { left: 21%; }
+.navbar-champagne-group:nth-child(3) { left: 50%; }
+.navbar-champagne-group:nth-child(4) { left: 77%; }
+.navbar-champagne-group:nth-child(5) { left: 98%; }
+.navbar-champagne-group i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  border: 1px solid #e8c56a;
+  border-top-color: #fff3cc;
+  background: radial-gradient(circle at 30% 25%, #fff8dfbb, transparent 30%);
+  box-shadow: 0 0 6px #f1cf7866, inset 0 0 3px #f1cf7855;
+  opacity: .8;
+  animation: navbar-champagne-rise 3.8s ease-out 1 both;
+}
+.navbar-champagne-group i:nth-child(1) { width: 9px; height: 9px; left: 3px; bottom: 4px; }
+.navbar-champagne-group i:nth-child(2) { width: 5px; height: 5px; left: 17px; bottom: 21px; animation-delay: .2s; }
+.navbar-champagne-group i:nth-child(3) { width: 12px; height: 12px; left: 9px; bottom: 35px; animation-delay: .4s; }
+@keyframes navbar-champagne-rise {
+  0% { transform: translateY(13px); opacity: .25; }
+  65% { opacity: .95; }
+  100% { transform: translateY(-13px); opacity: .8; }
+}
+@media (max-width: 1380px) {
+  .navbar-champagne-group:nth-child(1) { left: 2%; }
+  .navbar-champagne-group:nth-child(2) { left: 43%; }
+  .navbar-champagne-group:nth-child(5) { left: 98%; }
+  .navbar-champagne-group:nth-child(3), .navbar-champagne-group:nth-child(4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .navbar-champagne-group i { animation: none; } }
+
+/* Sur les zones de navigation, les bulles restent dans la marge inférieure. */
+.navbar-champagne-group:nth-child(2),
+.navbar-champagne-group:nth-child(3),
+.navbar-champagne-group:nth-child(4) { bottom: 0; height: 23px; }
+.navbar-champagne-group:nth-child(2) i,
+.navbar-champagne-group:nth-child(3) i,
+.navbar-champagne-group:nth-child(4) i { animation-name: navbar-champagne-rise-low; }
+.navbar-champagne-group:nth-child(2) i:nth-child(1),
+.navbar-champagne-group:nth-child(3) i:nth-child(1),
+.navbar-champagne-group:nth-child(4) i:nth-child(1) { width: 7px; height: 7px; bottom: 2px; left: 1px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(2),
+.navbar-champagne-group:nth-child(3) i:nth-child(2),
+.navbar-champagne-group:nth-child(4) i:nth-child(2) { width: 4px; height: 4px; bottom: 6px; left: 19px; }
+.navbar-champagne-group:nth-child(2) i:nth-child(3),
+.navbar-champagne-group:nth-child(3) i:nth-child(3),
+.navbar-champagne-group:nth-child(4) i:nth-child(3) { width: 9px; height: 9px; bottom: 11px; left: 9px; }
+@keyframes navbar-champagne-rise-low {
+  0% { transform: translateY(7px); opacity: .25; }
+  65% { opacity: .95; }
+  100% { transform: translateY(-3px); opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-champagne-group:nth-child(2) i,
+  .navbar-champagne-group:nth-child(3) i,
+  .navbar-champagne-group:nth-child(4) i { animation-name: none; }
+}
+
+/* Mobile : même liseré métallique champagne en état fermé et ouvert. */
+@media (max-width: 700px) {
+  :root {
+    --gold-edge: linear-gradient(128deg, #ddbd6b 0%, #fff8da 22%, #dfb95d 45%, #fff2bd 68%, #d5ad59 100%);
+  }
+  .site-header .menu-toggle {
+    border: 2px solid transparent;
+    background: var(--gold-fill-cta) padding-box, var(--gold-edge) border-box;
+    background-size: 100% 100%, 100% 100%;
+  }
+  .site-header .menu-toggle:hover,
+  .site-header .menu-toggle:active,
+  .site-header .nav-toggle-input:checked ~ .header-tools .menu-toggle {
+    border-color: transparent;
+    background: var(--gold-fill-cta-hover) padding-box, var(--gold-edge) border-box;
+  }
+  .site-header .menu-toggle:focus-visible { outline: 2px solid #fff3cc; outline-offset: 3px; }
+  .hero-meal-times { border: 2px solid #f0d384; }
+  @supports (mask-composite: exclude) {
+    .hero-meal-times { border-color: transparent; }
+    .hero-meal-times::before { inset: -2px; padding: 2px; background: var(--gold-edge); }
+  }
+  .hero .hero-reserve-cta, .home-menu-choice-btn--daily, .home-menu-choice-btn--carte {
+    background-size: 100% 100%, 100% 100% !important;
+  }
+  .hero-new-year-poster { border-color: #f0d384; }
+  .sticky-call-bar-link {
+    border-color: transparent;
+    color: #f3d992;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-edge) border-box;
+    background-size: 100% 100%, 100% 100%;
+  }
+  .sticky-call-bar-link:hover, .sticky-call-bar-link:active {
+    border-color: transparent;
+    color: #fff1bd;
+    background: linear-gradient(rgba(214, 173, 69, 0.14), rgba(214, 173, 69, 0.14)) padding-box,
+      linear-gradient(var(--surface), var(--surface)) padding-box, var(--gold-edge) border-box;
+  }
+  .home-menu-choices--banner .home-menu-choice-btn--carte,
+  .home-menu-choices--section .home-menu-choice-btn--carte {
+    position: relative;
+    border-color: #f0d384;
+  }
+  @supports (mask-composite: exclude) {
+    .home-menu-choices--banner .home-menu-choice-btn--carte,
+    .home-menu-choices--section .home-menu-choice-btn--carte { border-color: transparent; }
+    .home-menu-choices--banner .home-menu-choice-btn--carte::before,
+    .home-menu-choices--section .home-menu-choice-btn--carte::before {
+      position: absolute;
+      inset: -2px;
+      content: '';
+      padding: 2px;
+      border-radius: inherit;
+      background: var(--gold-edge);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+  .button-carte-link {
+    border-color: transparent !important;
+    background: var(--gold-fill-cta) padding-box, var(--gold-edge) border-box !important;
+  }
+}

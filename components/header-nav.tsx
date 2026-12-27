@@ -113,6 +113,17 @@ export function HeaderShell({
 
   return (
     <HeaderScrollShell>
+      {initialNewYearActive && (
+        <NewYearMenuVisibility initialActive={initialNewYearActive}>
+          <span className="navbar-champagne" aria-hidden="true">
+            <span className="navbar-champagne-group"><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /></span>
+            <span className="navbar-champagne-group"><i /><i /><i /></span>
+          </span>
+        </NewYearMenuVisibility>
+      )}
       <input
         type="checkbox"
         id={NAV_TOGGLE_ID}

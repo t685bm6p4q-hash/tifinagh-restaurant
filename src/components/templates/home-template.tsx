@@ -179,15 +179,17 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
             {menu.map((section) => (
               <div className="menu-group" key={section.title}>
                 <h3>{section.title}</h3>
-                {section.items.map((item) => (
-                  <div className="menu-item" key={item.name}>
-                    <div>
-                      <strong>{item.name}</strong>
-                      <span>{item.description}</span>
+                <div className="menu-group-items">
+                  {section.items.map((item) => (
+                    <div className="menu-item" key={item.name}>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <span>{item.description}</span>
+                      </div>
+                      <b>{item.price}</b>
                     </div>
-                    <b>{item.price}</b>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             ))}
           </div>
