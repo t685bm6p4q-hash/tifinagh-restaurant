@@ -34,3 +34,10 @@ describe('admin proxy routing', () => {
     assert.equal(result.ok, true, !result.ok ? result.reason : undefined)
   })
 })
+
+it('preview : le raccourci marketing ne peut pas ignorer le gate admin', () => {
+  const source = readFileSync(join(repoRoot, 'proxy.ts'), 'utf8')
+  assert.match(source, /if \(host\.endsWith\('\.vercel\.app'\) && !isAdminInternalPath\(pathname\)\)/)
+  const layout = readFileSync(join(repoRoot, 'app/[locale]/admin/layout.tsx'), 'utf8')
+  assert.match(layout, /if \(!await mintAdminMenuUploadToken\(\)\) notFound\(\)/)
+})

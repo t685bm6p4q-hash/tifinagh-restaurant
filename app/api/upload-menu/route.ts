@@ -1,10 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+import { adminBodyError, adminJson, boundedAdminBody, checkAdminWrite } from '@/lib/admin-write-guards'
 import { isAdminAuthorized, isAdminAuthorizedForMenuUpload } from '@/lib/admin-auth'
 import { probeMenuBlobAccess } from '@/lib/menu-blob-access-probe'
 import { getMenuStorageOverview } from '@/lib/menu-kind'
 import { processMenuUploadFile } from '@/lib/menu-upload-process'
 import {
   isBlobConfigured,
+  MAX_MENU_SOURCE_BYTES,
   menuBlobPathname,
   menuPdfApiUrl,
   resolveMenuUploadVariant,
@@ -12,13 +14,13 @@ import {
 
 export async function GET(request: NextRequest) {
   if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
+    return adminJson({ error: 'Non autorisé' }, { status: 401 })
   }
 
   const { fr, en } = await getMenuStorageOverview()
 
   if (!isBlobConfigured()) {
-    return NextResponse.json({ fr, en, blobPrivateOnlyReady: null })
+    return adminJson({ fr, en, blobPrivateOnlyReady: null })
   }
 
   const [frAccess, enAccess] = await Promise.all([
@@ -29,7 +31,7 @@ export async function GET(request: NextRequest) {
   const frReady = !fr.exists || frAccess?.privateOnlyReady === true
   const enReady = !en.exists || enAccess?.privateOnlyReady === true
 
-  return NextResponse.json({
+  return adminJson({
     fr,
     en,
     blobPrivateOnlyReady: frReady && enReady,
@@ -37,11 +39,23 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  // 64 Kio couvrent les en-têtes/champs multipart, en plus du plafond de fichier existant.
+  const maxBytes = MAX_MENU_SOURCE_BYTES + 64 * 1024
+  const allowed = checkAdminWrite(request, 'multipart/form-data', maxBytes)
+  if (!allowed.ok) return adminJson({ error: allowed.error }, { status: allowed.status })
+
+  let formData: FormData
   try {
-    const formData = await request.formData()
+    formData = await boundedAdminBody(request, maxBytes).formData()
+  } catch (error: unknown) {
+    const invalid = adminBodyError(error)
+    return adminJson({ error: invalid.error }, { status: invalid.status })
+  }
+
+  try {
 
     if (!isAdminAuthorizedForMenuUpload(request, formData)) {
-      return NextResponse.json(
+      return adminJson(
         {
           error:
             'Accès refusé : authentification admin requise (MENU_ADMIN_PASSWORD).',
@@ -55,32 +69,32 @@ export async function POST(request: NextRequest) {
       request.nextUrl.searchParams.get('variant'),
     )
     if ('error' in resolvedVariant) {
-      return NextResponse.json({ error: resolvedVariant.error }, { status: 400 })
+      return adminJson({ error: resolvedVariant.error }, { status: 400 })
     }
     const { variant } = resolvedVariant
     const file = formData.get('file')
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: 'Aucun fichier fourni' }, { status: 400 })
+      return adminJson({ error: 'Aucun fichier fourni' }, { status: 400 })
     }
 
     const result = await processMenuUploadFile(file, variant)
     if (!result.ok) {
-      return NextResponse.json({ error: result.error }, { status: result.status })
+      return adminJson({ error: result.error }, { status: result.status })
     }
 
     const pathname = menuBlobPathname(variant)
     const url = isBlobConfigured() ? menuPdfApiUrl(variant) : `/${pathname}`
 
-    return NextResponse.json({
+    return adminJson({
       success: true,
       message: result.message.replace(/^✅\s*/, ''),
       url,
       variant,
       pathname,
     })
-  } catch (error: unknown) {
-    console.error("Erreur lors de l'upload :", error)
-    return NextResponse.json({ error: 'Erreur lors du traitement du fichier' }, { status: 500 })
+  } catch {
+    console.error("Erreur lors de l'upload du menu")
+    return adminJson({ error: 'Erreur lors du traitement du fichier' }, { status: 500 })
   }
 }

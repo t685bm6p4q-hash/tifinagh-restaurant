@@ -2,6 +2,8 @@ import { writeFile } from 'fs/promises'
 import { join } from 'path'
 import { writePrivateMenuBlob } from '@/lib/menu-blob-store'
 import { compressMenuImageToWebp } from '@/lib/compress-menu-image'
+import { validateOptimizedMenuWebp } from '@/lib/validate-menu-webp'
+import { MENU_IMAGE_MAX_INPUT_PIXELS } from '@/lib/menu-image-display'
 import { revalidateMenuPublicCache } from '@/lib/menu-public-cache'
 import {
   isBlobConfigured,
@@ -53,7 +55,11 @@ export async function processMenuUploadFile(
   }
 
   let contentType = sniffed
-  if (contentType !== 'image/webp' || buffer.length > MAX_MENU_UPLOAD_BYTES) {
+  if (contentType === 'image/webp' && buffer.length <= MAX_MENU_UPLOAD_BYTES) {
+    if (!await validateOptimizedMenuWebp(buffer, MENU_IMAGE_MAX_INPUT_PIXELS)) {
+      return { ok: false, error: 'Image WebP invalide ou trop grande.', status: 400 }
+    }
+  } else {
     try {
       buffer = Buffer.from(await compressMenuImageToWebp(buffer))
       contentType = 'image/webp'
@@ -61,7 +67,7 @@ export async function processMenuUploadFile(
       if (error instanceof Error && error.message === 'IMAGE_TOO_HEAVY') {
         return { ok: false, error: menuUploadTooHeavyMessage(file.size), status: 400 }
       }
-      throw error
+      return { ok: false, error: 'Image illisible ou trop grande.', status: 400 }
     }
   }
 

@@ -207,7 +207,7 @@ export function proxy(request: NextRequest) {
     if (host.endsWith('.vercel.app') && process.env.VERCEL_ENV === 'production') {
       return canonicalRedirect(request, 301)
     }
-    if (host.endsWith('.vercel.app')) {
+    if (host.endsWith('.vercel.app') && !isAdminInternalPath(pathname)) {
       const response = withHtmlCsp(request, siteLocale, (r) => {
         r.headers.set('X-Robots-Tag', 'noindex, nofollow')
       })
