@@ -193,8 +193,7 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
                 </div>
                 {index === 1 && (
                   <picture className="menu-main-photo">
-                    <source media="(min-width: 801px)" srcSet="/images/tifinagh-foie-gras-carte.webp" />
-                    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
+                    <img src="/images/tifinagh-foie-gras-carte.webp" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
                   </picture>
                 )}
               </div>
@@ -203,8 +202,18 @@ export function HomeTemplate({ locale, dictionary }: HomeTemplateProps) {
           <HomeMenuChoices copy={dictionary.home} locale={locale} variant="section" />
         </section>
 
+        <figure className="home-photo-band">
+          <img src="/images/tifinagh-bandeau-panna.webp" width={1000} height={220}
+            alt={locale === 'fr' ? 'Panna cotta aux fruits rouges au Tifinagh' : 'Tifinagh red berry panna cotta'} loading="lazy" decoding="async" />
+        </figure>
+
         {/* ── Avis clients ──────────────────────────────── */}
         <ReviewsSection reviews={reviews} />
+
+        <figure className="home-photo-band">
+          <img src="/images/tifinagh-bandeau-salle.webp" width={1000} height={220}
+            alt={locale === 'fr' ? 'Salle du Tifinagh avec banquettes rouges et tables dressées' : 'Tifinagh dining room with red banquettes and set tables'} loading="lazy" decoding="async" />
+        </figure>
 
         {/* ── Réservation ───────────────────────────────── */}
         <section className="reservation-banner section">

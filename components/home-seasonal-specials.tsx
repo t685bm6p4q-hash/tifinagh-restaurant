@@ -12,7 +12,6 @@ export function HomeNewYearHero({ locale }: { locale: Locale }) {
     <NewYearMenuVisibility initialActive={isNewYearMenuActive()}>
       <Image unoptimized className="hero-champagne-flute" src="/images/events/tifinagh-flute-reelle-static-v1.webp" alt="" aria-hidden="true" width={272} height={676} loading="lazy" decoding="async" fetchPriority="low" />
       <aside lang={contentLocale} dir="ltr" className="hero-new-year" aria-label={`${event.title} · ${event.date} · ${event.price}`}>
-        <span className="hero-new-year-photo-bubbles" aria-hidden="true"><i /><i /><i /><i /><i /></span>
         <a className="hero-new-year-link" href="#menu-reveillon">
           <Image unoptimized className="hero-new-year-poster" src={event.poster} alt="" width={1024} height={1536} loading="lazy" decoding="async" fetchPriority="low" />
           <span className="hero-new-year-caption">{event.discover} <span aria-hidden="true">↓</span></span>
