@@ -16,7 +16,7 @@ export const seasonalEvents = {
     newYear: {
       title: 'Menu du réveillon', date: '31 décembre 2026', price: '65 € / personne',
       drinks: 'Coupe de champagne de bienvenue · Eau minérale plate ou gazeuse incluse',
-      discover: 'Découvrir le menu du réveillon', poster: '/images/events/reveillon-2026-fr-double-story-v31.webp', posterWidth: 1053, posterHeight: 1872,
+      discover: 'Découvrir le menu du réveillon', poster: '/images/events/reveillon-2026-fr-story-recompose-v32.webp', posterWidth: 1080, posterHeight: 1920,
       posterLabel: 'Agrandir l’affiche du menu du réveillon', book: 'Réserver pour le réveillon',
       courses: [
         { title: 'Les entrées', items: [
@@ -41,14 +41,14 @@ export const seasonalEvents = {
       intro: 'Chaque mercredi, retrouvez un grand classique du bistrot français au Tifinagh, à Montmartre, entre Pigalle et la Place de Clichy.',
       dishes: ['Le bourguignon de légumes façon Tifinagh, en version végétarienne.', 'Le bœuf bourguignon traditionnel.'],
       location: 'Rendez-vous au 17 avenue Rachel, Paris 18, à deux pas du Moulin Rouge.',
-      poster: '/images/events/bourguignon-fr-mercredi-story-v1.webp', posterWidth: 1026, posterHeight: 1824, posterLabel: 'Agrandir l’affiche des mercredis bourguignon', book: 'Réserver une table',
+      poster: '/images/events/bourguignon-fr-mercredi-story-v2.webp', posterWidth: 1080, posterHeight: 1920, posterLabel: 'Agrandir l’affiche des mercredis bourguignon', book: 'Réserver une table',
     },
   },
   en: {
     newYear: {
       title: 'New Year’s Eve menu', date: '31 December 2026', price: '€65 per person',
       drinks: 'Welcome glass of champagne · Still or sparkling mineral water included',
-      discover: 'Discover the New Year’s Eve menu', poster: '/images/events/reveillon-2026-en-double-story-v31.webp', posterWidth: 1053, posterHeight: 1872,
+      discover: 'Discover the New Year’s Eve menu', poster: '/images/events/reveillon-2026-en-story-recompose-v32.webp', posterWidth: 1080, posterHeight: 1920,
       posterLabel: 'Enlarge the New Year’s Eve menu poster', book: 'Book for New Year’s Eve',
       courses: [
         { title: 'Starters', items: [
@@ -73,7 +73,7 @@ export const seasonalEvents = {
       intro: 'Every Wednesday, enjoy a French bistro classic at Le Tifinagh in Montmartre, between Pigalle and Place de Clichy.',
       dishes: ['Le Tifinagh’s vegetarian vegetable bourguignon.', 'Traditional beef bourguignon.'],
       location: 'Find us at 17 avenue Rachel, Paris 18, a short walk from the Moulin Rouge.',
-      poster: '/images/events/bourguignon-en-wednesday-story-v1.webp', posterWidth: 1026, posterHeight: 1824, posterLabel: 'Enlarge the Wednesday bourguignon poster', book: 'Book a table',
+      poster: '/images/events/bourguignon-en-wednesday-story-v2.webp', posterWidth: 1080, posterHeight: 1920, posterLabel: 'Enlarge the Wednesday bourguignon poster', book: 'Book a table',
     },
   },
 } as const

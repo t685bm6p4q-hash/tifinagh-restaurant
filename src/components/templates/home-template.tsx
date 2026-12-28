@@ -50,7 +50,7 @@ export function HomeTemplate({ locale, dictionary, initialNewYearActive }: HomeT
             padding: '80px 7vw',
           }}
         >
-          <HomeHeroPicture alt={dictionary.home.heroImageAlt} initialActive={initialNewYearActive} />
+          <HomeHeroPicture alt={dictionary.home.heroImageAlt} initialActive={initialNewYearActive} locale={locale} />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="eyebrow">{dictionary.home.heroEyebrow}</p>
@@ -146,7 +146,7 @@ export function HomeTemplate({ locale, dictionary, initialNewYearActive }: HomeT
             text={dictionary.home.menuText}
           />
           <figure className="menu-heading-photo">
-            <img src="/images/tifinagh-foie-gras-carte.webp" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={452} loading="lazy" decoding="async" />
+            <img src="/images/tifinagh-foie-gras-retouche-v2.webp" alt={locale === 'fr' ? 'Foie gras du Tifinagh et toasts' : 'Tifinagh foie gras and toast'} width={1052} height={592} loading="lazy" decoding="async" />
           </figure>
           <div className="menu-columns">
             {menu.map((section, index) => (

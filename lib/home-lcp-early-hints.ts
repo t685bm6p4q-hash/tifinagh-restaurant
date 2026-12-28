@@ -5,7 +5,7 @@ export function isHomeMarketingPath(pathname: string): boolean {
 }
 
 export function getHomeHeroLcpLinks(seasonal: boolean) {
-  const prefix = seasonal ? '/images/hero-reveillon' : '/images/hero-salle'
+  const prefix = seasonal ? '/images/hero-reveillon-nuit-v2' : '/images/hero-salle'
   return [
     { href: `${prefix}-480.avif`, media: '(max-width: 768px)' },
     { href: `${prefix}-640.avif`, media: '(min-width: 769px)' },

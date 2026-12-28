@@ -5161,3 +5161,57 @@ a.nav-cta:hover,
   .footer-grid > div:first-child > p { grid-column: 1; }
   .footer-grid > div:first-child > .footer-hours { grid-column: 2; grid-row: 2 / 4; margin-top: 6px; }
 }
+
+
+/* Ajustement ciblé : logo authentique HD, sans redessiner aucune lettre. */
+.site-header { --brand-logo-size: 70px; }
+.site-header .brand-logo { width: var(--brand-logo-size); height: var(--brand-logo-size); }
+@media (max-width: 880px) { .site-header { --brand-logo-size: 66px; } }
+@media (max-width: 360px) { .site-header { --brand-logo-size: 48px; } }
+/* Reflet métallique de 10 s, une seule fois : le dessin reste immobile. */
+body:has(.hero-champagne-flute) .site-header .brand { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.hero-champagne-flute) .site-header .brand::after {
+    content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: var(--brand-logo-size); height: var(--brand-logo-size); border-radius: 50%; box-sizing: border-box; border: 2px solid transparent; border-top-color: #fff7cc; border-inline-end-color: #edcc79; opacity: 0; pointer-events: none; animation: logo-anniversary-reflet 10s ease-in-out 1 both;
+  }
+  @keyframes logo-anniversary-reflet { 0%,100% { transform: translateY(-50%) rotate(-24deg); opacity: 0; } 20% { opacity: .8; } 78% { transform: translateY(-50%) rotate(336deg); opacity: .7; } }
+}
+
+/* Toutes les trajectoires convergent vers le cercle, jamais vers les commandes. */
+body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(-44vw + 36px); }
+@media (min-width: 1381px) { body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(-46vw + 35px); } }
+@media (max-width: 880px) { body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(-46vw + 25px); } }
+html[dir="rtl"] body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(44vw - 36px); }
+@media (min-width: 1381px) { html[dir="rtl"] body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(46vw - 35px); } }
+@media (max-width: 880px) { html[dir="rtl"] body:has(.hero-champagne-flute) .navbar-champagne { --logo-drift: calc(46vw - 25px); } }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(n) { --drift: calc(var(--logo-drift) + 10px + var(--logo-spread, 0px)); }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) { --logo-spread: -20px; }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(2) { --logo-spread: -9px; }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(3) { --logo-spread: 0px; }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(4) { --logo-spread: 9px; }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(5) { --logo-spread: 20px; }
+html[dir="rtl"] body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(n) { --drift: calc(var(--logo-drift) + 10px - var(--logo-spread, 0px)); }
+/* Conserver les reflets d'arrivée autour du rond, la marque passe devant. */
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(n) i:nth-child(n) { --bubble-rest-opacity: 0; }
+body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) i:nth-child(1), body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(5) i:nth-child(4) { --bubble-rest-opacity: .55; }
+
+/* Le goulot partage déjà le parent animé du verre. Le raccord suit exactement son débouché. */
+.hero-champagne-flute { --neck-width: 42px; --pour-rise: 145px; }
+.hero .hero-pour-neck { left: calc(54.5% - var(--neck-width) * .8481); top: calc(-1 * var(--pour-rise) - var(--neck-width) * .7468); height: auto; aspect-ratio: 79 / 68; }
+@media (max-width: 880px) { .hero-champagne-flute { --neck-width: 36px; --pour-rise: 198px; } }
+/* Seul le prolongement supérieur est adouci : vraie texture, largeur et reflets variables. */
+.hero .hero-flute-stream { opacity: .53; clip-path: polygon(39% 0, 62% 0, 69% 13%, 64% 30%, 59% 43%, 67% 58%, 61% 73%, 65% 87%, 72% 100%, 28% 100%, 38% 87%, 32% 73%, 36% 58%, 30% 43%, 36% 30%, 32% 13%); mask-image: linear-gradient(to bottom, #000 0%, #000b 28%, #0008 53%, #000d 80%, #000 100%); }
+
+/* Mobile seulement : lustre net et cadrage reconnaissable plutôt que rognage sur toute la hauteur. */
+@media (max-width: 768px) {
+  .hero .hero-image--reveillon { height: clamp(360px, 114vw, 520px) !important; object-position: center top !important; mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); }
+  .hero:has(.hero-image--reveillon) .hero-overlay { background: linear-gradient(to bottom, rgba(23,33,29,.18) 0%, rgba(23,33,29,.43) 220px, rgba(23,33,29,.74) 420px, rgba(23,33,29,1) 560px); }
+}
+
+/* Au Réveillon, le bouton desktop partage exactement l’axe du verre central. */
+@media (min-width: 881px) {
+  .hero:has(.hero-champagne-flute) .hero-reserve-cta { position: relative; inset-inline-start: 43vw; transform: translateX(-50%); }
+  html[dir="rtl"] .hero:has(.hero-champagne-flute) .hero-reserve-cta { transform: translateX(50%); }
+}
+.hero-illustration-note { position: absolute; z-index: 3; inset-inline-start: 7vw; bottom: 10px; color: #fff; background: #17211dcc; border-radius: 3px; padding: 3px 6px; font: 11px/1.35 system-ui,sans-serif; pointer-events: none; }
+@media (max-width: 880px) { .hero-illustration-note { inset-inline-start: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 5px; } html[dir="rtl"] .hero-illustration-note { transform: translateX(50%); } }

@@ -133,8 +133,8 @@ export function HeaderShell({
       <Link href={localeHref('/', locale)} className="brand" prefetch={false}>
         <img
           className="brand-logo"
-          src="/images/logo-tifinagh-detoure.webp"
-          alt="Logo Tifinagh"
+          src="/images/logo-tifinagh-hd.webp"
+          alt="Logo Tifinagh, depuis 1997, cuisine française et bistrot"
           width={52}
           height={52}
           decoding="async"
