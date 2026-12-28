@@ -59,3 +59,30 @@ it('les deux overlays source ont les mêmes 21 images et cadence de 1,26 seconde
   assert.deepEqual(filet.delay, liquide.delay)
   assert.equal(filet.delay.reduce((sum, duration) => sum + duration, 0), 1260)
 })
+
+
+it('le filet continu conserve un départ lumineux aligné dans ses 21 phases', async () => {
+  const base = new URL('../public/images/events/', import.meta.url)
+  for (const [mode, width, height] of [['desktop', 39, 220], ['mobile', 32, 255]]) {
+    const file = fileURLToPath(new URL(`tifinagh-champagne-filet-continu-${mode}-light-v4.webp`, base))
+    const meta = await sharp(file, { animated: true }).metadata()
+    assert.equal(meta.width, width)
+    assert.equal(meta.pageHeight, height)
+    assert.equal(meta.pages, 21)
+    assert.equal(meta.delay.reduce((sum, value) => sum + value, 0), 1260)
+    assert.ok((await stat(file)).size < 90_000)
+    const { data } = await sharp(file, { animated: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    for (let frame = 0; frame < 21; frame++) {
+      let sum = 0, weightedX = 0
+      for (let x = 0; x < width; x++) {
+        const offset = (frame * height * width + x) * 4
+        const luminance = .3 * data[offset] + .6 * data[offset + 1] + .1 * data[offset + 2]
+        const weight = data[offset + 3] * Math.max(0, (luminance - 70) / 185)
+        sum += weight
+        weightedX += x * weight
+      }
+      assert.ok(sum > 250, `départ visible ${mode} frame ${frame}`)
+      assert.ok(Math.abs((weightedX / sum + .5) * 47 / width - .5 - 24) < 1, `départ aligné ${mode} frame ${frame}`)
+    }
+  }
+})

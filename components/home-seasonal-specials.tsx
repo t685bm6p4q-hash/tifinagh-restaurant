@@ -18,13 +18,10 @@ export function HomeNewYearFlute() {
           <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-liquide-compact-v3.webp" type="image/webp" />
           <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={156} height={280} loading="eager" decoding="async" fetchPriority="auto" />
         </picture>
-        <picture className="hero-flute-overlay hero-flute-filet">
-          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-filet-reel-v3.webp" type="image/webp" />
-          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={47} height={169} loading="eager" decoding="async" fetchPriority="auto" />
-        </picture>
-        <picture className="hero-flute-overlay hero-flute-stream">
-          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-filet-prolonge-v3.webp" type="image/webp" />
-          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={47} height={33} loading="eager" decoding="async" />
+        <picture className="hero-flute-overlay hero-flute-pour-continuous">
+          <source media="(max-width: 880px) and (prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-filet-continu-mobile-light-v4.webp" type="image/webp" />
+          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-champagne-filet-continu-desktop-light-v4.webp" type="image/webp" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={39} height={220} loading="eager" decoding="async" fetchPriority="auto" />
         </picture>
         <picture className="hero-pour-neck">
           <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-goulot-reel-v3.webp" type="image/webp" />

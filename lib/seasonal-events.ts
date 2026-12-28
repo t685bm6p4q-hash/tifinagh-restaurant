@@ -16,7 +16,7 @@ export const seasonalEvents = {
     newYear: {
       title: 'Menu du réveillon', date: '31 décembre 2026', price: '65 € / personne',
       drinks: 'Coupe de champagne de bienvenue · Eau minérale plate ou gazeuse incluse',
-      discover: 'Découvrir le menu du réveillon', poster: '/images/events/reveillon-2026-fr-story-recompose-v32.webp', posterWidth: 1080, posterHeight: 1920,
+      discover: 'Découvrir le menu du réveillon', poster: '/images/events/reveillon-2026-fr-story-original-titre-v33.webp', posterWidth: 1080, posterHeight: 1920,
       posterLabel: 'Agrandir l’affiche du menu du réveillon', book: 'Réserver pour le réveillon',
       courses: [
         { title: 'Les entrées', items: [
@@ -48,7 +48,7 @@ export const seasonalEvents = {
     newYear: {
       title: 'New Year’s Eve menu', date: '31 December 2026', price: '€65 per person',
       drinks: 'Welcome glass of champagne · Still or sparkling mineral water included',
-      discover: 'Discover the New Year’s Eve menu', poster: '/images/events/reveillon-2026-en-story-recompose-v32.webp', posterWidth: 1080, posterHeight: 1920,
+      discover: 'Discover the New Year’s Eve menu', poster: '/images/events/reveillon-2026-en-story-original-titre-v33.webp', posterWidth: 1080, posterHeight: 1920,
       posterLabel: 'Enlarge the New Year’s Eve menu poster', book: 'Book for New Year’s Eve',
       courses: [
         { title: 'Starters', items: [
