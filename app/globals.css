@@ -5214,3 +5214,17 @@ body:has(.hero-champagne-flute) .navbar-champagne-group:nth-child(1) i:nth-child
 .hero .hero-flute-overlay { opacity: .93; }
 .hero .hero-flute-pour-continuous { left: 45.082%; top: calc(-1 * var(--pour-rise) - 1px); bottom: auto; width: 19.262%; height: calc(var(--pour-rise) + 18.967% + 1px); opacity: .92; }
 @media (max-width: 880px) { .hero .hero-flute-base { opacity: .78; } }
+
+/* Desktop : le filet existant arrive depuis le haut du hero, sans goulot.
+   Son prolongement miroir reprend le même média, sans déformer le raccord au verre. */
+@media (min-width: 881px) and (prefers-reduced-motion: no-preference) {
+  .hero .hero-pour-neck { display: none; }
+  .hero .hero-flute-pour-continuous::before {
+    content: ''; position: absolute; pointer-events: none;
+    inset-inline: 0; bottom: calc(100% - 1px); height: 200px;
+    background-image: url('/images/events/tifinagh-champagne-filet-continu-desktop-light-v4.webp');
+    background-position: top center;
+    background-size: 100% calc(var(--pour-rise) + var(--flute-width) * .69262 + 1px);
+    background-repeat: repeat-y; transform: scaleY(-1);
+  }
+}

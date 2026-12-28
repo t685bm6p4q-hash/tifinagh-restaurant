@@ -24,7 +24,7 @@ export function HomeNewYearFlute() {
           <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={39} height={220} loading="eager" decoding="async" fetchPriority="auto" />
         </picture>
         <picture className="hero-pour-neck">
-          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-goulot-reel-v3.webp" type="image/webp" />
+          <source media="(max-width: 880px) and (prefers-reduced-motion: no-preference)" srcSet="/images/events/tifinagh-goulot-reel-v3.webp" type="image/webp" />
           <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width={79} height={68} loading="eager" decoding="async" />
         </picture>
       </span>
